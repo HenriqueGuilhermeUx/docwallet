@@ -12,6 +12,7 @@ import {
   Sparkles,
   Upload,
   Users,} from 'lucide-react';
+import { PricingSection } from './PricingSection';
 
 const useCases = [
   {
@@ -316,6 +317,8 @@ export const ProductHomeV2: React.FC<{ onStart: () => void }> = ({ onStart }) =>
           </div>
         </div>
       </section>
+
+      <PricingSection onStart={onStart} />
 
       <section className="max-w-6xl mx-auto px-4 pb-14">
         <div className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-9 text-center">
