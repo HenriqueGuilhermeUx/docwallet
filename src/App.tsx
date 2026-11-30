@@ -2,24 +2,18 @@ import { useEffect, useState } from 'react';
 import { useDocumentsWithAuth } from './hooks/useDocumentsWithAuth';
 import { DocumentType } from './types/document';
 import { Document } from './types/document';
-import {
-  Header,
-  Hero,
-  SearchBar,
-} from './components/Header';
-import { CategoryTabs } from './components/CategoryTabs';
-import { DocumentGrid } from './components/DocumentGrid';
-import { FloatingActionButton } from './components/FloatingActionButton';
+import { Header } from './components/Header';
 import { Toast } from './components/Toast';
 import { AddDocumentModal } from './components/AddDocumentModal';
 import { DocumentViewerModal } from './components/DocumentViewerModal';
 import { AuthModal } from './components/AuthModal';
 import { BlockchainPage } from './components/BlockchainPage';
-import { AlertCircle, Brain, CheckCircle, Copy, FileSignature, FileKey, Loader2, Send, Shield, Zap } from 'lucide-react';
+import { AlertCircle, CheckCircle, Copy, Loader2, Send } from 'lucide-react';
 import { DIDWallet } from './components/DIDWallet';
 import { ShareModal } from './components/ShareModal';
 import { PublicDoc } from './components/PublicDoc';
-import { ProductHome } from './components/ProductHome';
+import { ProductHomeV2 } from './components/ProductHomeV2';
+import { WorkspaceHome } from './components/WorkspaceHome';
 import { CertificatePage } from './components/CertificatePage';
 import { SignPage } from './components/SignPage';
 import { DeleteAccountPage, PrivacyPage, TermsPage } from './components/LegalPage';
@@ -28,10 +22,10 @@ import { FreeHashValidatorPage } from './components/FreeHashValidatorPage';
 import { CertificateLookupPage } from './components/CertificateLookupPage';
 import { BusinessPage } from './components/BusinessPage';
 import { ApiFuturePage } from './components/ApiFuturePage';
-import { CertificateHistoryPanel } from './components/CertificateHistoryPanel';
 import { SignaturesPage } from './components/SignaturesPage';
 import { IntelligenceDashboard } from './components/IntelligenceDashboard';
 import { DocFlowBusinessPage } from './components/DocFlowBusinessPage';
+import { TeamWorkspacePage } from './components/TeamWorkspacePage';
 import { NexOfficeConnectFlow } from './components/NexOfficeConnectFlow';
 import { requireApiUrl } from './lib/apiBase';
 
@@ -330,7 +324,8 @@ function App() {
       <a href="/inteligencia" className="hover:text-slate-600">Inteligência</a>
       <a href="/docflow" className="hover:text-slate-600">DocFlow</a>
       <a href="/assinaturas" className="hover:text-slate-600">Assinaturas</a>
-      <a href="/modelos" className="hover:text-slate-600">Modelos</a>
+      <a href="/modelos" className="hover:text-slate-600">Contratos</a>
+      <a href="/equipe" className="hover:text-slate-600">Equipe</a>
       <a href="/validar-documento" className="hover:text-slate-600">Validar grátis</a>
       <a href="/verificar-certificado" className="hover:text-slate-600">Verificar certificado</a>
       <a href="/empresas" className="hover:text-slate-600">Empresas</a>
@@ -389,6 +384,18 @@ function App() {
     );
   }
 
+  if (window.location.pathname === '/equipe') {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header onAddClick={handleAddClick} user={user} onLogout={handleHeaderAction} />
+        <TeamWorkspacePage user={user} documents={allDocuments} onLogin={() => setShowAuthModal(true)} />
+        {footer}
+        {showAuthModal && <AuthModal linkingNexaId={nexaLinkRequired} isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} onSuccess={() => {}} />}
+        {toast && <Toast message={toast.message} type={toast.type} />}
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <Header
@@ -400,88 +407,24 @@ function App() {
       <NexOfficeConnectFlow user={user} onLogin={() => setShowAuthModal(true)} />
 
       {!user ? (
-        <ProductHome onStart={() => setShowAuthModal(true)} />
+        <ProductHomeV2 onStart={() => setShowAuthModal(true)} />
       ) : (
-        <>
-          <Hero
-            documentCount={allDocuments.length}
-            onAddClick={handleAddClick}
-          />
-
-          <CertificateHistoryPanel />
-
-          <div className="max-w-6xl mx-auto px-4 mb-6">
-            <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-6">
-              <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
-                    <Brain className="text-white" size={28} />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-white">Document Intelligence + Digital Trust</h3>
-                    <p className="text-white/80 text-sm">Entenda documentos, crie processos, acompanhe assinaturas e registre provas de integridade.</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href="/inteligencia"
-                    className="px-5 py-3 bg-white text-indigo-600 rounded-xl font-semibold text-sm hover:bg-white/90 transition-colors flex items-center gap-2 shadow-lg"
-                  >
-                    <Brain size={18} />
-                    Inteligência
-                  </a>
-                  <a
-                    href="/docflow"
-                    className="px-5 py-3 bg-white/20 backdrop-blur text-white rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors flex items-center gap-2 border border-white/30"
-                  >
-                    <Zap size={18} />
-                    DocFlow
-                  </a>
-                  <a
-                    href="/assinaturas"
-                    className="px-5 py-3 bg-white/20 backdrop-blur text-white rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors flex items-center gap-2 border border-white/30"
-                  >
-                    <FileSignature size={18} />
-                    Assinaturas
-                  </a>
-                  <button
-                    onClick={() => setShowBlockchainModal(true)}
-                    className="px-5 py-3 bg-white/20 backdrop-blur text-white rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors flex items-center gap-2 border border-white/30"
-                  >
-                    <Shield size={18} />
-                    Validar / Blockchain
-                  </button>
-                  <button
-                    onClick={() => setShowDIDWallet(true)}
-                    className="px-5 py-3 bg-white/20 backdrop-blur text-white rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors flex items-center gap-2 border border-white/30"
-                  >
-                    <FileKey size={18} />
-                    Identidade Digital Beta
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <SearchBar value={searchQuery} onChange={setSearchQuery} />
-
-          <CategoryTabs
-            activeCategory={activeCategory}
-            onCategoryChange={setActiveCategory}
-            getCategoryCount={getCategoryCount}
-          />
-
-          <DocumentGrid
-            documents={documents}
-            onDocumentClick={handleDocumentClick}
-            onShareDocument={handleShareDocument}
-            onAuthenticateDocument={handleAuthenticateDocument}
-            isLoading={isLoading}
-          />
-
-          <FloatingActionButton onClick={handleAddClick} />
-        </>
+        <WorkspaceHome
+          allDocuments={allDocuments}
+          documents={documents}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+          getCategoryCount={getCategoryCount}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          isLoading={isLoading}
+          onAddDocument={handleAddClick}
+          onDocumentClick={handleDocumentClick}
+          onShareDocument={handleShareDocument}
+          onAuthenticateDocument={handleAuthenticateDocument}
+          onOpenBlockchain={() => setShowBlockchainModal(true)}
+          onOpenIdentity={() => setShowDIDWallet(true)}
+        />
       )}
 
       {footer}

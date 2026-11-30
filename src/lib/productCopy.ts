@@ -1,8 +1,14 @@
 export const PRODUCT_COPY = {
-  headline: 'Guarde, compartilhe e valide documentos.',
-  subheadline: 'Documentos gratis para salvar e compartilhar. Pague apenas quando quiser validar um documento ou contrato.',
-  documentPrice: 'R$ 3,90',
-  contractPrice: 'R$ 7,90',
-  documentCrypto: '0.01 POL',
-  contractCrypto: '0.02 POL',
+  headline: 'Mande o documento. O DocWallet entende o que é e ajuda você a resolver.',
+  subheadline: 'Inbox inteligente, contratos, assinaturas, pendências e provas em uma experiência simples para pessoas, profissionais e equipes.',
+  documentPrice: 'Incluído no plano',
+  contractPrice: 'Incluído no plano',
+  documentCrypto: 'Disponível apenas em recursos web compatíveis',
+  contractCrypto: 'Disponível apenas em recursos web compatíveis',
+  plans: {
+    free: { name: 'Grátis', price: 'R$ 0' },
+    pro: { name: 'Pro', price: 'R$ 49,90/mês' },
+    team: { name: 'Equipe', price: 'R$ 99,90/mês' },
+    business: { name: 'Business', price: 'Sob consulta' },
+  },
 };
