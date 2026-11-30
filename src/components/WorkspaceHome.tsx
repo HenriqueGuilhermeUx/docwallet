@@ -8,9 +8,7 @@ import {
   FileSignature,
   MessageCircle,
   ShieldCheck,
-  Sparkles,
-  WandSparkles,
-  Workflow,
+  Sparkles,  Workflow,
 } from 'lucide-react';
 import { Category, Document } from '../types/document';
 import { getIntelligenceDashboard, IntelligenceDashboard } from '../lib/intelligence';
@@ -118,7 +116,7 @@ export function WorkspaceHome({
                 <FilePlus2 size={18} /> Adicionar documento
               </button>
               <a href="/modelos" className="inline-flex items-center gap-2 px-5 py-3 bg-white text-slate-950 rounded-xl font-bold hover:bg-slate-100 transition-colors">
-                <WandSparkles size={18} /> Criar contrato
+                <FileSignature size={18} /> Criar contrato
               </a>
               <a href="/assinaturas" className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 border border-white/10 rounded-xl font-bold hover:bg-white/15 transition-colors">
                 <FileSignature size={18} /> Enviar para assinar
@@ -164,7 +162,7 @@ export function WorkspaceHome({
             <p className="text-xs text-slate-500 mt-1">Compartilhe documentos e envie links de assinatura.</p>
           </a>
           <a href="/modelos" className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 hover:border-violet-200">
-            <WandSparkles className="text-violet-600" size={22} />
+            <FileSignature className="text-violet-600" size={22} />
             <p className="font-bold text-slate-900 mt-3">Criar contrato</p>
             <p className="text-xs text-slate-500 mt-1">Comece por um modelo e siga para assinatura.</p>
           </a>
