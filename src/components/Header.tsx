@@ -67,18 +67,18 @@ export const Header: React.FC<HeaderProps> = ({ onAddClick, user, onLogout }) =>
               <Wallet className="text-white" size={22} />
             </div>
             <div className="min-w-0">
-              <h1 className="text-lg sm:text-xl font-bold text-slate-800 truncate">DocWallet Docs</h1>
-              <p className="text-xs text-slate-500 truncate">inteligência, processos e confiança documental</p>
+              <h1 className="text-lg sm:text-xl font-bold text-slate-800 truncate">DocWallet</h1>
+              <p className="text-xs text-slate-500 truncate">documentos que viram ação</p>
             </div>
           </a>
 
           <nav className="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-600">
-            <a href="/inteligencia" className="hover:text-primary inline-flex items-center gap-1"><Brain size={15} /> Inteligência</a>
-            <a href="/docflow" className="hover:text-primary inline-flex items-center gap-1"><Zap size={15} /> DocFlow</a>
-            <a href="/assinaturas" className="hover:text-primary">Assinaturas</a>
-            <a href="/modelos" className="hover:text-primary">Modelos</a>
-            <a href="/validar-documento" className="hover:text-primary">Validar grátis</a>
-            <a href="/verificar-certificado" className="hover:text-primary">Certificado</a>
+            <a href="/" className="hover:text-primary">Inbox</a>
+            <a href="/inteligencia" className="hover:text-primary inline-flex items-center gap-1"><Brain size={15} /> Pendências</a>
+            <a href="/assinaturas" className="hover:text-primary">Assinar</a>
+            <a href="/modelos" className="hover:text-primary">Contratos</a>
+            <a href="/equipe" className="hover:text-primary">Equipe</a>
+            <a href="/docflow" className="hover:text-primary inline-flex items-center gap-1"><Zap size={15} /> Automatizar</a>
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -140,15 +140,16 @@ export const Header: React.FC<HeaderProps> = ({ onAddClick, user, onLogout }) =>
         </div>
 
         <nav className="lg:hidden flex items-center gap-2 overflow-x-auto pb-3 -mt-1 text-xs font-bold text-slate-600">
+          <a href="/" className="shrink-0 px-3 py-2 rounded-full bg-slate-100 text-slate-700">Inbox</a>
           <a href="/inteligencia" className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full bg-indigo-50 text-indigo-700">
-            <Brain size={14} /> Inteligência
+            <Brain size={14} /> Pendências
           </a>
+          <a href="/assinaturas" className="shrink-0 px-3 py-2 rounded-full bg-slate-100 text-slate-700">Assinar</a>
+          <a href="/modelos" className="shrink-0 px-3 py-2 rounded-full bg-slate-100 text-slate-700">Contratos</a>
+          <a href="/equipe" className="shrink-0 px-3 py-2 rounded-full bg-slate-100 text-slate-700">Equipe</a>
           <a href="/docflow" className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full bg-violet-50 text-violet-700">
-            <Zap size={14} /> DocFlow
+            <Zap size={14} /> Automatizar
           </a>
-          <a href="/assinaturas" className="shrink-0 px-3 py-2 rounded-full bg-slate-100 text-slate-700">Assinaturas</a>
-          <a href="/validar-documento" className="shrink-0 px-3 py-2 rounded-full bg-slate-100 text-slate-700">Validar</a>
-          <a href="/verificar-certificado" className="shrink-0 px-3 py-2 rounded-full bg-slate-100 text-slate-700">Certificado</a>
         </nav>
       </div>
     </header>
