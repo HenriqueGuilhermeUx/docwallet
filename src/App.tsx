@@ -25,6 +25,7 @@ import { ApiFuturePage } from './components/ApiFuturePage';
 import { SignaturesPage } from './components/SignaturesPage';
 import { IntelligenceDashboard } from './components/IntelligenceDashboard';
 import { DocFlowBusinessPage } from './components/DocFlowBusinessPage';
+import { TeamWorkspacePage } from './components/TeamWorkspacePage';
 import { NexOfficeConnectFlow } from './components/NexOfficeConnectFlow';
 import { requireApiUrl } from './lib/apiBase';
 
@@ -323,7 +324,8 @@ function App() {
       <a href="/inteligencia" className="hover:text-slate-600">Inteligência</a>
       <a href="/docflow" className="hover:text-slate-600">DocFlow</a>
       <a href="/assinaturas" className="hover:text-slate-600">Assinaturas</a>
-      <a href="/modelos" className="hover:text-slate-600">Modelos</a>
+      <a href="/modelos" className="hover:text-slate-600">Contratos</a>
+      <a href="/equipe" className="hover:text-slate-600">Equipe</a>
       <a href="/validar-documento" className="hover:text-slate-600">Validar grátis</a>
       <a href="/verificar-certificado" className="hover:text-slate-600">Verificar certificado</a>
       <a href="/empresas" className="hover:text-slate-600">Empresas</a>
@@ -376,6 +378,18 @@ function App() {
         <DocFlowBusinessPage user={user} documents={allDocuments} onLogin={() => setShowAuthModal(true)} onAddDocument={handleAddClick} />
         {footer}
         {showAddModal && user && <AddDocumentModal isOpen={showAddModal} onClose={() => setShowAddModal(false)} onAdd={handleAddDocument} />}
+        {showAuthModal && <AuthModal linkingNexaId={nexaLinkRequired} isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} onSuccess={() => {}} />}
+        {toast && <Toast message={toast.message} type={toast.type} />}
+      </div>
+    );
+  }
+
+  if (window.location.pathname === '/equipe') {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header onAddClick={handleAddClick} user={user} onLogout={handleHeaderAction} />
+        <TeamWorkspacePage user={user} documents={allDocuments} onLogin={() => setShowAuthModal(true)} />
+        {footer}
         {showAuthModal && <AuthModal linkingNexaId={nexaLinkRequired} isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} onSuccess={() => {}} />}
         {toast && <Toast message={toast.message} type={toast.type} />}
       </div>
