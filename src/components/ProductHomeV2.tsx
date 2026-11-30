@@ -11,9 +11,7 @@ import {
   Scale,
   Sparkles,
   Upload,
-  Users,
-  WandSparkles,
-} from 'lucide-react';
+  Users,} from 'lucide-react';
 
 const useCases = [
   {
@@ -269,7 +267,7 @@ export const ProductHomeV2: React.FC<{ onStart: () => void }> = ({ onStart }) =>
         <div className="rounded-[2rem] bg-indigo-600 text-white p-7 sm:p-10 grid lg:grid-cols-[1fr_0.85fr] gap-8 items-center">
           <div>
             <div className="inline-flex items-center gap-2 text-indigo-100 font-bold text-sm">
-              <WandSparkles size={17} /> CRIAÇÃO DE CONTRATOS
+              <FileSignature size={17} /> CRIAÇÃO DE CONTRATOS
             </div>
             <h2 className="text-3xl sm:text-4xl font-black mt-3">Crie, ajuste, envie para assinatura e guarde a versão final.</h2>
             <p className="text-indigo-100 mt-4 leading-relaxed">
