@@ -183,6 +183,26 @@ export const useDocumentsWithAuth = () => {
     }
   }, [user?.id]);
 
+  useEffect(() => {
+    if (!user) return;
+
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === 'visible') {
+        loadDocuments().catch(() => undefined);
+      }
+    };
+    const refreshOnFocus = () => {
+      loadDocuments().catch(() => undefined);
+    };
+
+    window.addEventListener('focus', refreshOnFocus);
+    document.addEventListener('visibilitychange', refreshWhenVisible);
+    return () => {
+      window.removeEventListener('focus', refreshOnFocus);
+      document.removeEventListener('visibilitychange', refreshWhenVisible);
+    };
+  }, [user?.id]);
+
   const showToast = useCallback((message: string, type: Toast['type'] = 'info') => {
     const id = generateId();
     setToast({ id, message, type });
