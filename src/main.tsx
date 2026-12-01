@@ -22,7 +22,7 @@ const configureNativeStatusBar = async () => {
 
 configureNativeStatusBar();
 
-const nativeWorkspacePaths = new Set(['/', '/inteligencia', '/docflow', '/docflow-business', '/assinaturas']);
+const nativeWorkspacePaths = new Set(['/', '/inteligencia', '/docflow', '/docflow-business', '/assinaturas', '/planos']);
 const useNativeWorkspace = Capacitor.isNativePlatform() && nativeWorkspacePaths.has(window.location.pathname);
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
