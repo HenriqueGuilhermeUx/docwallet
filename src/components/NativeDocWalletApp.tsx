@@ -33,9 +33,10 @@ import { ShareModal } from './ShareModal';
 import { Toast } from './Toast';
 import { OnboardingPrompt } from './OnboardingPrompt';
 import { WhatsAppInboxCard } from './WhatsAppInboxCard';
+import { PlansPage } from './PlansPage';
 
 type NativeTab = 'inbox' | 'attention' | 'sign' | 'more';
-type MoreTool = 'docflow' | 'hash' | 'certificate' | null;
+type MoreTool = 'docflow' | 'hash' | 'certificate' | 'plans' | null;
 
 type NativeDocWalletAppProps = {
   initialPath?: string;
@@ -44,7 +45,7 @@ type NativeDocWalletAppProps = {
 const pathToTab = (path: string): NativeTab => {
   if (path === '/inteligencia') return 'attention';
   if (path === '/assinaturas') return 'sign';
-  if (path === '/docflow' || path === '/docflow-business') return 'more';
+  if (path === '/docflow' || path === '/docflow-business' || path === '/planos') return 'more';
   return 'inbox';
 };
 
@@ -82,7 +83,11 @@ export const NativeDocWalletApp: React.FC<NativeDocWalletAppProps> = ({ initialP
 
   const [tab, setTab] = useState<NativeTab>(() => pathToTab(initialPath));
   const [moreTool, setMoreTool] = useState<MoreTool>(() => (
-    initialPath === '/docflow' || initialPath === '/docflow-business' ? 'docflow' : null
+    initialPath === '/docflow' || initialPath === '/docflow-business'
+      ? 'docflow'
+      : initialPath === '/planos'
+        ? 'plans'
+        : null
   ));
   const [showAddModal, setShowAddModal] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -304,6 +309,18 @@ export const NativeDocWalletApp: React.FC<NativeDocWalletAppProps> = ({ initialP
 
       <button
         type="button"
+        onClick={() => setMoreTool('plans')}
+        className="w-full rounded-2xl bg-indigo-600 text-white p-4 flex items-center justify-between gap-3 text-left"
+      >
+        <div>
+          <p className="font-black">Planos e assinatura</p>
+          <p className="text-xs text-indigo-100 mt-1">Grátis, Pro e Equipe com upgrade por Pix.</p>
+        </div>
+        <BadgeCheck size={24} className="text-indigo-100 shrink-0" />
+      </button>
+
+      <button
+        type="button"
         onClick={() => setMoreTool('certificate')}
         className="w-full rounded-2xl bg-slate-950 text-white p-4 flex items-center justify-between gap-3 text-left"
       >
@@ -331,7 +348,9 @@ export const NativeDocWalletApp: React.FC<NativeDocWalletAppProps> = ({ initialP
         ? <DocFlowBusinessPage user={user} documents={allDocuments} onLogin={() => setShowAuthModal(true)} onAddDocument={handleAddClick} />
         : moreTool === 'hash'
           ? <FreeHashValidatorPage />
-          : <CertificateLookupPage />}
+          : moreTool === 'plans'
+            ? <PlansPage user={user} onLogin={() => setShowAuthModal(true)} />
+            : <CertificateLookupPage />}
     </div>
   ) : moreHome;
 
