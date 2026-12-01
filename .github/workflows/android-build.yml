@@ -82,16 +82,23 @@ jobs:
           if [ -f android/variables.gradle ]; then
             sed -i 's/compileSdkVersion = [0-9][0-9]*/compileSdkVersion = 36/g' android/variables.gradle
             sed -i 's/targetSdkVersion = [0-9][0-9]*/targetSdkVersion = 36/g' android/variables.gradle
+            sed -i 's/minSdkVersion = [0-9][0-9]*/minSdkVersion = 24/g' android/variables.gradle
           fi
           if [ -f android/app/build.gradle ]; then
             sed -i 's/compileSdk [0-9][0-9]*/compileSdk 36/g' android/app/build.gradle || true
             sed -i 's/targetSdk [0-9][0-9]*/targetSdk 36/g' android/app/build.gradle || true
             sed -i 's/targetSdkVersion [0-9][0-9]*/targetSdkVersion 36/g' android/app/build.gradle || true
+            sed -i 's/minSdk [0-9][0-9]*/minSdk 24/g' android/app/build.gradle || true
+            sed -i 's/minSdkVersion [0-9][0-9]*/minSdkVersion 24/g' android/app/build.gradle || true
           fi
-          echo "Android API configuration after sync:"
-          grep -R "compileSdk\|targetSdk" -n android || true
+          echo "Android SDK configuration after sync:"
+          grep -R "compileSdk\|targetSdk\|minSdk" -n android || true
           if grep -R "targetSdkVersion = 35\|targetSdk 35\|targetSdkVersion 35" -n android; then
             echo "ERROR: targetSdk 35 still found after API 36 patch."
+            exit 1
+          fi
+          if grep -R "minSdkVersion = 2[23]\|minSdk 2[23]\|minSdkVersion 2[23]" -n android; then
+            echo "ERROR: minSdk below 24 still found after Play protection patch."
             exit 1
           fi
 
