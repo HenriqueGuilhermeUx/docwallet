@@ -31,6 +31,8 @@ import { SearchBar } from './Header';
 import { NativeSignaturesPage } from './NativeSignaturesPage';
 import { ShareModal } from './ShareModal';
 import { Toast } from './Toast';
+import { OnboardingPrompt } from './OnboardingPrompt';
+import { WhatsAppInboxCard } from './WhatsAppInboxCard';
 
 type NativeTab = 'inbox' | 'attention' | 'sign' | 'more';
 type MoreTool = 'docflow' | 'hash' | 'certificate' | null;
@@ -95,7 +97,7 @@ export const NativeDocWalletApp: React.FC<NativeDocWalletAppProps> = ({ initialP
     setTab(next);
     setMoreTool(null);
     const path = tabToPath[next];
-    if (next !== 'prove' && window.location.pathname !== path) {
+    if (window.location.pathname !== path) {
       window.history.replaceState({}, '', path);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -241,7 +243,11 @@ export const NativeDocWalletApp: React.FC<NativeDocWalletAppProps> = ({ initialP
         </div>
       </section>
 
-      <div className="-mt-4 relative z-10">
+      <div className="px-4 -mt-3 relative z-10">
+        <WhatsAppInboxCard />
+      </div>
+
+      <div className="-mt-1 relative z-10">
         <SearchBar value={searchQuery} onChange={setSearchQuery} />
       </div>
       <CategoryTabs activeCategory={activeCategory} onCategoryChange={setActiveCategory} getCategoryCount={getCategoryCount} />
@@ -400,6 +406,7 @@ export const NativeDocWalletApp: React.FC<NativeDocWalletAppProps> = ({ initialP
             </div>
 
             <div className="mt-5 space-y-2">
+              <a href="/planos" className="block w-full min-h-12 rounded-2xl bg-indigo-50 border border-indigo-100 px-4 py-3 font-black text-indigo-700">Planos e assinatura</a>
               <a href="/privacy" className="block w-full min-h-12 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 font-bold text-slate-800">Política de Privacidade</a>
               <a href="/terms" className="block w-full min-h-12 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 font-bold text-slate-800">Termos de Uso</a>
               <a href="/delete-account" className="block w-full min-h-12 rounded-2xl bg-red-50 border border-red-100 px-4 py-3 font-black text-red-700">Excluir conta e dados</a>
@@ -415,6 +422,7 @@ export const NativeDocWalletApp: React.FC<NativeDocWalletAppProps> = ({ initialP
         </div>
       )}
 
+      <OnboardingPrompt />
       {toast && <Toast message={toast.message} type={toast.type} />}
     </div>
   );
