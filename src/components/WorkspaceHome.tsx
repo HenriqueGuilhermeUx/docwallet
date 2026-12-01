@@ -16,6 +16,7 @@ import { SearchBar } from './Header';
 import { CategoryTabs } from './CategoryTabs';
 import { DocumentGrid } from './DocumentGrid';
 import { CertificateHistoryPanel } from './CertificateHistoryPanel';
+import { WhatsAppInboxCard } from './WhatsAppInboxCard';
 
 interface Props {
   allDocuments: Document[];
@@ -167,6 +168,10 @@ export function WorkspaceHome({
             <p className="text-xs text-slate-500 mt-1">Comece por um modelo e siga para assinatura.</p>
           </a>
         </section>
+
+        <div className="mt-6">
+          <WhatsAppInboxCard />
+        </div>
 
         <section className="mt-8 bg-white rounded-3xl border border-slate-200 overflow-hidden">
           <div className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">

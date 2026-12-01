@@ -26,6 +26,8 @@ import { SignaturesPage } from './components/SignaturesPage';
 import { IntelligenceDashboard } from './components/IntelligenceDashboard';
 import { DocFlowBusinessPage } from './components/DocFlowBusinessPage';
 import { TeamWorkspacePage } from './components/TeamWorkspacePage';
+import { PlansPage } from './components/PlansPage';
+import { OnboardingPrompt } from './components/OnboardingPrompt';
 import { NexOfficeConnectFlow } from './components/NexOfficeConnectFlow';
 import { requireApiUrl } from './lib/apiBase';
 
@@ -326,6 +328,7 @@ function App() {
       <a href="/assinaturas" className="hover:text-slate-600">Assinaturas</a>
       <a href="/modelos" className="hover:text-slate-600">Contratos</a>
       <a href="/equipe" className="hover:text-slate-600">Equipe</a>
+      <a href="/planos" className="hover:text-slate-600">Planos</a>
       <a href="/validar-documento" className="hover:text-slate-600">Validar grátis</a>
       <a href="/verificar-certificado" className="hover:text-slate-600">Verificar certificado</a>
       <a href="/empresas" className="hover:text-slate-600">Empresas</a>
@@ -343,6 +346,18 @@ function App() {
           <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-slate-500">Carregando...</p>
         </div>
+      </div>
+    );
+  }
+
+  if (window.location.pathname === '/planos') {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header onAddClick={handleAddClick} user={user} onLogout={handleHeaderAction} />
+        <PlansPage user={user} onLogin={() => setShowAuthModal(true)} />
+        {footer}
+        {showAuthModal && <AuthModal linkingNexaId={nexaLinkRequired} isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} onSuccess={() => {}} />}
+        {toast && <Toast message={toast.message} type={toast.type} />}
       </div>
     );
   }
@@ -405,6 +420,7 @@ function App() {
       />
 
       <NexOfficeConnectFlow user={user} onLogin={() => setShowAuthModal(true)} />
+      {user && <OnboardingPrompt />}
 
       {!user ? (
         <ProductHomeV2 onStart={() => setShowAuthModal(true)} />
