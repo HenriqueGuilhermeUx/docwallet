@@ -100,6 +100,46 @@ export interface WorkspaceDashboard {
   }>;
 }
 
+
+export interface WorkspaceExpense {
+  id: string;
+  workspaceId?: string | null;
+  userId: string;
+  documentId: string;
+  source: string;
+  status: 'submitted' | 'needs_review' | 'approved' | 'rejected';
+  expenseDate?: string | null;
+  amountCents?: number | null;
+  currency: string;
+  merchant?: string | null;
+  category?: string | null;
+  tripLabel?: string | null;
+  costCenter?: string | null;
+  purpose?: string | null;
+  caption?: string | null;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+  documentName?: string | null;
+  workspaceName?: string | null;
+  employeeName?: string | null;
+  employeeEmail?: string | null;
+}
+
+export interface WorkspaceExpenseSummary {
+  count: number;
+  totalCents: number;
+  needsReview: number;
+  submitted: number;
+  approved: number;
+  rejected: number;
+}
+
+export interface WorkspaceExpenseList {
+  role: WorkspaceRole;
+  summary: WorkspaceExpenseSummary;
+  expenses: WorkspaceExpense[];
+}
+
 export interface ContextSuggestion {
   personName?: string | null;
   personRef?: string | null;
@@ -215,6 +255,27 @@ export const getWorkspaceDashboard = async (workspaceId: string): Promise<Worksp
   const response = await fetch(`${api()}/api/workspaces/${workspaceId}/dashboard`, { headers: headers() });
   return read<WorkspaceDashboard>(response, 'Erro ao carregar painel do gestor.');
 };
+
+
+export const listWorkspaceExpenses = async (workspaceId: string): Promise<WorkspaceExpenseList> => {
+  const response = await fetch(`${api()}/api/workspaces/${workspaceId}/expenses`, { headers: headers() });
+  return read<WorkspaceExpenseList>(response, 'Erro ao carregar despesas da empresa.');
+};
+
+export const updateWorkspaceExpense = async (
+  workspaceId: string,
+  expenseId: string,
+  patch: Partial<Pick<WorkspaceExpense, 'status' | 'merchant' | 'category' | 'tripLabel' | 'costCenter' | 'purpose' | 'expenseDate' | 'amountCents'>>,
+): Promise<WorkspaceExpense> => {
+  const response = await fetch(`${api()}/api/workspaces/${workspaceId}/expenses/${expenseId}`, {
+    method: 'PATCH',
+    headers: headers(true),
+    body: JSON.stringify(patch),
+  });
+  const data = await read<{ expense: WorkspaceExpense }>(response, 'Erro ao revisar despesa.');
+  return data.expense;
+};
+
 
 export const workspaceDocumentDownloadUrl = (workspaceId: string, documentId: string) => {
   const session = encodeURIComponent(readSession() || '');
