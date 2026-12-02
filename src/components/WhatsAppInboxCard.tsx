@@ -45,22 +45,58 @@ export function WhatsAppInboxCard() {
   if (loading || !status?.configured) return null;
 
   if (status.phoneLinked) {
+    const businessPhone = (status.businessDisplayNumber || '').replace(/\D/g, '');
+    const menuUrl = businessPhone ? `https://wa.me/${businessPhone}?text=${encodeURIComponent('MENU')}` : '';
+
     return (
       <section id="whatsapp-inbox" className="rounded-3xl bg-emerald-50 border border-emerald-100 p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <div className="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
             <MessageCircle size={22} />
           </div>
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="font-black text-slate-950 text-xl">WhatsApp → Inbox ativo</h2>
+              <h2 className="font-black text-slate-950 text-xl">Seu DocWallet também funciona pelo WhatsApp</h2>
               <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-emerald-700 border border-emerald-100">
                 <CheckCircle2 size={14} /> conectado
               </span>
             </div>
             <p className="text-sm text-slate-600 mt-2">
-              Envie PDF ou imagem do número {status.phoneMasked}. O arquivo entra na sua Inbox e segue para a Intelligence.
+              Seu número {status.phoneMasked} está vinculado. Envie PDF ou foto para a Inbox, use <strong>DESPESA</strong> para comprovantes corporativos ou escreva <strong>MENU</strong> para ver as ações disponíveis.
             </p>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2 mt-4">
+              {[
+                ['MENU', 'Ver todas as ações'],
+                ['DESPESA', 'Enviar comprovantes'],
+                ['ASSINATURAS', 'Ver assinaturas'],
+                ['PENDENCIAS', 'Ver o que exige atenção'],
+              ].map(([command, description]) => (
+                <div key={command} className="rounded-xl bg-white border border-emerald-100 p-3">
+                  <code className="text-xs font-black text-emerald-700">{command}</code>
+                  <p className="text-xs text-slate-500 mt-1">{description}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-2 mt-4">
+              {menuUrl && (
+                <a
+                  href={menuUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="min-h-11 px-4 rounded-xl bg-emerald-600 text-white font-bold inline-flex items-center justify-center gap-2"
+                >
+                  <MessageCircle size={17} /> Abrir menu no WhatsApp
+                </a>
+              )}
+              <a
+                href="/como-usar#despesas"
+                className="min-h-11 px-4 rounded-xl bg-white border border-emerald-100 text-emerald-800 font-bold inline-flex items-center justify-center"
+              >
+                Ver tudo que posso fazer
+              </a>
+            </div>
           </div>
         </div>
       </section>
