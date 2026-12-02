@@ -22,14 +22,18 @@ import {
   getWorkspaceDashboard,
   linkWorkspaceDocument,
   listWorkspaceDocuments,
+  listWorkspaceExpenses,
   listWorkspaceMembers,
   listWorkspaceProjects,
   listWorkspaces,
   suggestWorkspaceDocumentContext,
+  updateWorkspaceExpense,
   workspaceDocumentDownloadUrl,
   Workspace,
   WorkspaceDashboard,
   WorkspaceDocument,
+  WorkspaceExpense,
+  WorkspaceExpenseSummary,
   WorkspaceMember,
   WorkspaceProject,
   WorkspaceRole,
@@ -41,7 +45,7 @@ interface Props {
   onLogin: () => void;
 }
 
-type Tab = 'overview' | 'documents' | 'team' | 'projects';
+type Tab = 'overview' | 'expenses' | 'documents' | 'team' | 'projects';
 
 const roleLabel: Record<WorkspaceRole, string> = {
   owner: 'Proprietário',
@@ -57,6 +61,15 @@ export function TeamWorkspacePage({ user, documents, onLogin }: Props) {
   const [members, setMembers] = useState<WorkspaceMember[]>([]);
   const [projects, setProjects] = useState<WorkspaceProject[]>([]);
   const [workspaceDocs, setWorkspaceDocs] = useState<WorkspaceDocument[]>([]);
+  const [expenses, setExpenses] = useState<WorkspaceExpense[]>([]);
+  const [expenseSummary, setExpenseSummary] = useState<WorkspaceExpenseSummary>({
+    count: 0,
+    totalCents: 0,
+    needsReview: 0,
+    submitted: 0,
+    approved: 0,
+    rejected: 0,
+  });
   const [tab, setTab] = useState<Tab>('overview');
   const [loading, setLoading] = useState(false);
   const [working, setWorking] = useState(false);
@@ -85,6 +98,26 @@ export function TeamWorkspacePage({ user, documents, onLogin }: Props) {
 
   const canManageTeam = selected?.role === 'owner' || selected?.role === 'admin';
   const canManageProjects = canManageTeam || selected?.role === 'manager';
+  const canReviewExpenses = canManageProjects;
+
+  const money = (cents?: number | null) => {
+    if (cents == null) return 'Valor a revisar';
+    return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(cents / 100);
+  };
+
+  const expenseStatusLabel = (status: WorkspaceExpense['status']) => {
+    if (status === 'approved') return 'Aprovada';
+    if (status === 'rejected') return 'Rejeitada';
+    if (status === 'needs_review') return 'Revisar';
+    return 'Enviada';
+  };
+
+  const expenseStatusClass = (status: WorkspaceExpense['status']) => {
+    if (status === 'approved') return 'bg-emerald-50 text-emerald-700';
+    if (status === 'rejected') return 'bg-red-50 text-red-700';
+    if (status === 'needs_review') return 'bg-amber-50 text-amber-700';
+    return 'bg-indigo-50 text-indigo-700';
+  };
 
   const loadWorkspaces = async () => {
     if (!user) return;
@@ -105,16 +138,23 @@ export function TeamWorkspacePage({ user, documents, onLogin }: Props) {
     setLoading(true);
     setError('');
     try {
-      const [nextDashboard, nextMembers, nextProjects, nextDocs] = await Promise.all([
+      const [nextDashboard, nextMembers, nextProjects, nextDocs, nextExpenses] = await Promise.all([
         getWorkspaceDashboard(workspaceId),
         listWorkspaceMembers(workspaceId),
         listWorkspaceProjects(workspaceId),
         listWorkspaceDocuments(workspaceId),
+        listWorkspaceExpenses(workspaceId).catch(() => ({
+          role: 'member' as WorkspaceRole,
+          summary: { count: 0, totalCents: 0, needsReview: 0, submitted: 0, approved: 0, rejected: 0 },
+          expenses: [],
+        })),
       ]);
       setDashboard(nextDashboard);
       setMembers(nextMembers);
       setProjects(nextProjects);
       setWorkspaceDocs(nextDocs);
+      setExpenses(nextExpenses.expenses);
+      setExpenseSummary(nextExpenses.summary);
     } catch (err: any) {
       setError(err?.message || 'Erro ao carregar workspace.');
     } finally {
@@ -244,6 +284,21 @@ export function TeamWorkspacePage({ user, documents, onLogin }: Props) {
     }
   };
 
+  const reviewExpense = async (expenseId: string, status: 'approved' | 'rejected') => {
+    if (!selected || !canReviewExpenses) return;
+    setWorking(true);
+    setError('');
+    try {
+      await updateWorkspaceExpense(selected.id, expenseId, { status });
+      setNotice(status === 'approved' ? 'Despesa aprovada.' : 'Despesa rejeitada.');
+      await loadWorkspace(selected.id);
+    } catch (err: any) {
+      setError(err?.message || 'Erro ao revisar despesa.');
+    } finally {
+      setWorking(false);
+    }
+  };
+
   if (!user) {
     return (
       <main className="max-w-6xl mx-auto px-4 py-10">
@@ -313,6 +368,7 @@ export function TeamWorkspacePage({ user, documents, onLogin }: Props) {
       <nav className="flex gap-2 overflow-x-auto">
         {([
           ['overview', 'Visão geral'],
+          ['expenses', 'Despesas'],
           ['documents', 'Documentos'],
           ['team', 'Usuários'],
           ['projects', 'Projetos / missões'],
@@ -389,6 +445,117 @@ export function TeamWorkspacePage({ user, documents, onLogin }: Props) {
             </div>
           </section>
         </>
+      )}
+
+      {!loading && tab === 'expenses' && selected && (
+        <section className="space-y-4">
+          <div className="rounded-3xl bg-slate-950 text-white p-6">
+            <div className="grid lg:grid-cols-[1fr_auto] gap-5 items-end">
+              <div>
+                <div className="inline-flex items-center gap-2 text-emerald-200 text-sm font-bold">
+                  <CheckCircle2 size={17} /> COMPROVANTES PELO WHATSAPP
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-black mt-2">Prestação de contas sem planilha e sem perder comprovante.</h2>
+                <p className="text-slate-300 mt-2 max-w-3xl">
+                  O funcionário envia <strong>DESPESA</strong> no WhatsApp do DocWallet, escolhe a empresa e manda foto ou PDF.
+                  O arquivo continua no cofre dele e só entra nesta empresa porque ele iniciou explicitamente o fluxo de despesa.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white/10 border border-white/10 p-4 min-w-[220px]">
+                <p className="text-xs text-slate-300">Como orientar a equipe</p>
+                <p className="font-bold mt-1">DESPESA → foto/PDF → próximo comprovante → SAIR</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {[
+              [money(expenseSummary.totalCents), 'Total capturado'],
+              [expenseSummary.count, 'Comprovantes'],
+              [expenseSummary.needsReview, 'Para revisar'],
+              [expenseSummary.approved, 'Aprovadas'],
+              [expenseSummary.rejected, 'Rejeitadas'],
+            ].map(([value, label]) => (
+              <div key={String(label)} className="rounded-2xl bg-white border border-slate-200 p-4">
+                <p className="text-2xl font-black text-slate-950">{value}</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500 mt-1">{label}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden">
+            <div className="p-5 border-b border-slate-100">
+              <h2 className="text-xl font-black text-slate-950">Despesas recebidas</h2>
+              <p className="text-sm text-slate-500 mt-1">
+                {canReviewExpenses ? 'Gestores veem a equipe e revisam exceções.' : 'Você vê somente as despesas enviadas por você.'}
+              </p>
+            </div>
+
+            {expenses.length ? (
+              <div className="divide-y divide-slate-100">
+                {expenses.map((expense) => (
+                  <article key={expense.id} className="p-5">
+                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <FileText className="text-indigo-600" size={18} />
+                          <p className="font-black text-slate-950">{expense.merchant || expense.documentName || 'Comprovante'}</p>
+                          <span className={`text-xs font-bold rounded-full px-2.5 py-1 ${expenseStatusClass(expense.status)}`}>
+                            {expenseStatusLabel(expense.status)}
+                          </span>
+                        </div>
+                        <p className="text-2xl font-black text-slate-950 mt-2">{money(expense.amountCents)}</p>
+                        <p className="text-xs text-slate-500 mt-1">
+                          {expense.employeeName || 'Usuário'}{expense.employeeEmail ? ` • ${expense.employeeEmail}` : ''}
+                          {expense.expenseDate ? ` • ${new Date(expense.expenseDate + 'T12:00:00').toLocaleDateString('pt-BR')}` : ''}
+                        </p>
+                        <div className="flex flex-wrap gap-2 mt-3 text-xs">
+                          {expense.category && <span className="bg-slate-100 rounded-full px-2.5 py-1">{expense.category}</span>}
+                          {expense.tripLabel && <span className="bg-indigo-50 text-indigo-700 rounded-full px-2.5 py-1">Viagem/projeto: {expense.tripLabel}</span>}
+                          {expense.costCenter && <span className="bg-violet-50 text-violet-700 rounded-full px-2.5 py-1">CC: {expense.costCenter}</span>}
+                          {expense.purpose && <span className="bg-emerald-50 text-emerald-700 rounded-full px-2.5 py-1">Motivo: {expense.purpose}</span>}
+                        </div>
+                        {expense.caption && <p className="text-sm text-slate-500 mt-3">Legenda: {expense.caption}</p>}
+                      </div>
+
+                      <div className="flex flex-wrap gap-2 shrink-0">
+                        <a
+                          href={workspaceDocumentDownloadUrl(selected.id, expense.documentId)}
+                          className="px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold text-slate-700"
+                        >
+                          Ver comprovante
+                        </a>
+                        {canReviewExpenses && expense.status !== 'approved' && (
+                          <button
+                            onClick={() => reviewExpense(expense.id, 'approved')}
+                            disabled={working}
+                            className="px-3 py-2 bg-emerald-600 text-white rounded-xl text-sm font-bold disabled:opacity-50"
+                          >
+                            Aprovar
+                          </button>
+                        )}
+                        {canReviewExpenses && expense.status !== 'rejected' && (
+                          <button
+                            onClick={() => reviewExpense(expense.id, 'rejected')}
+                            disabled={working}
+                            className="px-3 py-2 bg-red-50 text-red-700 rounded-xl text-sm font-bold disabled:opacity-50"
+                          >
+                            Rejeitar
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="p-10 text-center text-slate-500">
+                <AlertTriangle className="mx-auto mb-3 text-slate-400" size={30} />
+                Ainda não há despesas enviadas pelo WhatsApp para esta empresa.
+              </div>
+            )}
+          </div>
+        </section>
       )}
 
       {!loading && tab === 'documents' && selected && (
