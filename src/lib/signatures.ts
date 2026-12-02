@@ -75,7 +75,9 @@ export interface SignatureDeliveryResult {
   signUrl?: string;
   url?: string;
   provider?: string;
+  mode?: string;
   messageId?: string;
+  warning?: string;
 }
 
 export interface SignatureIdentityConfig {
@@ -226,6 +228,23 @@ export const deliverSignature = async (
     }),
   });
   return readOrThrow(response, 'Erro ao enviar solicitação de assinatura.', (data) => data as SignatureDeliveryResult);
+};
+
+
+export const deliverSignedPdf = async (
+  requestId: string,
+  partyId: string,
+  phone?: string,
+): Promise<SignatureDeliveryResult> => {
+  const response = await fetch(`${requireApiUrl()}/api/signatures/${requestId}/deliver-final`, {
+    method: 'POST',
+    headers: headers(),
+    body: JSON.stringify({
+      party_id: partyId,
+      phone: phone || '',
+    }),
+  });
+  return readOrThrow(response, 'Erro ao enviar o PDF final pelo WhatsApp.', (data) => data as SignatureDeliveryResult);
 };
 
 export const cancelSignatureRequest = async (requestId: string): Promise<SignatureRequest> => {
