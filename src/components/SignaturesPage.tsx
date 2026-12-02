@@ -21,6 +21,7 @@ import {
   createSignatureReminder,
   createSignatureRequest,
   deliverSignature,
+  deliverSignedPdf,
   listSignatureRequests,
   publicSignPathToUrl,
   publicSignUrl,
@@ -184,11 +185,36 @@ export const SignaturesPage: React.FC<SignaturesPageProps> = ({ user, onLogin })
     setBusyId(party.id);
     try {
       const result = await deliverSignature(req.id, party.id, 'whatsapp', { phone: party.phone || undefined });
-      const url = result.url || partyUrl(party);
-      if (url) window.open(url, '_blank', 'noopener,noreferrer');
-      setNotice(`WhatsApp preparado para ${party.name}. O envio usa o link individual de assinatura.`);
+      if (result.url) window.open(result.url, '_blank', 'noopener,noreferrer');
+      if (result.provider === 'gupshup' && result.mode !== 'share_link') {
+        setNotice(`WhatsApp enviado para ${party.name} pela Gupshup.`);
+      } else {
+        setNotice(result.warning
+          ? `A Gupshup não concluiu o envio automático. Abrimos o WhatsApp como alternativa.`
+          : `WhatsApp preparado para ${party.name}.`);
+      }
     } catch (err: any) {
       setError(err?.message || 'Erro ao preparar envio por WhatsApp.');
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const sendFinalPdfWhatsApp = async (party: SignatureParty, req: SignatureRequest) => {
+    setError('');
+    setBusyId(party.id);
+    try {
+      const result = await deliverSignedPdf(req.id, party.id, party.phone || undefined);
+      if (result.url) window.open(result.url, '_blank', 'noopener,noreferrer');
+      if (result.provider === 'gupshup' && result.mode !== 'share_link') {
+        setNotice(`PDF final enviado para ${party.name} pelo WhatsApp.`);
+      } else {
+        setNotice(result.warning
+          ? 'A Gupshup não concluiu o envio automático do PDF. Abrimos o WhatsApp como alternativa.'
+          : `PDF final preparado para compartilhar com ${party.name}.`);
+      }
+    } catch (err: any) {
+      setError(err?.message || 'Erro ao enviar o PDF final pelo WhatsApp.');
     } finally {
       setBusyId(null);
     }
@@ -485,6 +511,15 @@ export const SignaturesPage: React.FC<SignaturesPageProps> = ({ user, onLogin })
                         <button onClick={() => sendEmail(party, selected)} disabled={!url || !party.email || busyId === party.id} className="py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs disabled:opacity-40">E-mail</button>
                       </div>
                       {party.status !== 'signed' && <button onClick={() => remind(selected, party)} disabled={busyId === party.id} className="mt-2 w-full py-2 rounded-xl bg-amber-50 text-amber-700 font-bold text-xs disabled:opacity-40">Enviar lembrete</button>}
+                      {selected.status === 'completed' && party.status === 'signed' && (
+                        <button
+                          onClick={() => sendFinalPdfWhatsApp(party, selected)}
+                          disabled={busyId === party.id}
+                          className="mt-2 w-full py-2 rounded-xl bg-emerald-50 text-emerald-700 font-bold text-xs disabled:opacity-40 flex items-center justify-center gap-2"
+                        >
+                          <Download size={14} /> Enviar PDF final no WhatsApp
+                        </button>
+                      )}
                     </div>
                   );
                 })}
