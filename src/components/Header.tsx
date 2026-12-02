@@ -78,6 +78,7 @@ export const Header: React.FC<HeaderProps> = ({ onAddClick, user, onLogout }) =>
             <a href="/assinaturas" className="hover:text-primary">Assinar</a>
             <a href="/modelos" className="hover:text-primary">Contratos</a>
             <a href="/equipe" className="hover:text-primary">Equipe</a>
+            <a href={user ? '/como-usar' : '/casos-de-uso'} className="hover:text-primary">{user ? 'Como usar' : 'Casos de uso'}</a>
             <a href="/docflow" className="hover:text-primary inline-flex items-center gap-1"><Zap size={15} /> Automatizar</a>
           </nav>
 
@@ -147,6 +148,7 @@ export const Header: React.FC<HeaderProps> = ({ onAddClick, user, onLogout }) =>
           <a href="/assinaturas" className="shrink-0 px-3 py-2 rounded-full bg-slate-100 text-slate-700">Assinar</a>
           <a href="/modelos" className="shrink-0 px-3 py-2 rounded-full bg-slate-100 text-slate-700">Contratos</a>
           <a href="/equipe" className="shrink-0 px-3 py-2 rounded-full bg-slate-100 text-slate-700">Equipe</a>
+          <a href={user ? '/como-usar' : '/casos-de-uso'} className="shrink-0 px-3 py-2 rounded-full bg-emerald-50 text-emerald-700">{user ? 'Como usar' : 'Casos de uso'}</a>
           <a href="/docflow" className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full bg-violet-50 text-violet-700">
             <Zap size={14} /> Automatizar
           </a>

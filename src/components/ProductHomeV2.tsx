@@ -8,6 +8,7 @@ import {
   HeartPulse,
   Home,
   MessageCircle,
+  Receipt,
   Scale,
   Sparkles,
   Upload,
@@ -44,6 +45,12 @@ const useCases = [
     title: 'RH e pequenas empresas',
     text: 'Funcionários enviam documentos; o gestor acompanha pendências, pessoas, projetos, termos e assinaturas sem planilhas paralelas.',
     examples: ['admissão', 'equipes', 'projetos e missões'],
+  },
+  {
+    icon: Receipt,
+    title: 'Despesas e viagens corporativas',
+    text: 'Funcionários mandam foto ou PDF de Uber, hotel, alimentação, combustível e outros gastos pelo WhatsApp. O gestor recebe tudo organizado para revisar.',
+    examples: ['comprovantes pelo WhatsApp', 'viagens e projetos', 'aprovação de despesas'],
   },
   {
     icon: FileSignature,
@@ -260,6 +267,15 @@ export const ProductHomeV2: React.FC<{ onStart: () => void }> = ({ onStart }) =>
                 </article>
               );
             })}
+          </div>
+          <div className="mt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl bg-indigo-50 border border-indigo-100 p-5">
+            <div>
+              <p className="font-black text-slate-950">Quer ver o passo a passo de cada cenário?</p>
+              <p className="text-sm text-slate-600 mt-1">Veja exemplos completos de WhatsApp, despesas, contratos, assinaturas, equipes e documentos.</p>
+            </div>
+            <a href="/casos-de-uso" className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 text-white font-bold">
+              Explorar casos de uso <ArrowRight size={17} />
+            </a>
           </div>
         </div>
       </section>

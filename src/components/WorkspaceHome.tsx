@@ -157,10 +157,10 @@ export function WorkspaceHome({
             <p className="font-bold text-slate-900 mt-3">Entender</p>
             <p className="text-xs text-slate-500 mt-1">Partes, datas, valores, obrigações e alertas.</p>
           </a>
-          <a href="/assinaturas" className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 hover:border-emerald-200">
+          <a href="/como-usar" className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 hover:border-emerald-200">
             <MessageCircle className="text-emerald-600" size={22} />
             <p className="font-bold text-slate-900 mt-3">WhatsApp</p>
-            <p className="text-xs text-slate-500 mt-1">Compartilhe documentos e envie links de assinatura.</p>
+            <p className="text-xs text-slate-500 mt-1">Envie documentos, comprovantes, consulte pendências e acompanhe assinaturas.</p>
           </a>
           <a href="/modelos" className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 hover:border-violet-200">
             <FileSignature className="text-violet-600" size={22} />
@@ -172,6 +172,16 @@ export function WorkspaceHome({
         <div className="mt-6">
           <WhatsAppInboxCard />
         </div>
+
+        <section className="mt-4 rounded-2xl bg-indigo-50 border border-indigo-100 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p className="font-black text-slate-950">Não sabe qual recurso usar?</p>
+            <p className="text-sm text-slate-600 mt-1">A central Como usar mostra cada cenário: documentos, despesas, contratos, assinaturas, pendências, equipe e automações.</p>
+          </div>
+          <a href="/como-usar" className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">
+            Ver passo a passo <ArrowRight size={16} />
+          </a>
+        </section>
 
         <section className="mt-8 bg-white rounded-3xl border border-slate-200 overflow-hidden">
           <div className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
