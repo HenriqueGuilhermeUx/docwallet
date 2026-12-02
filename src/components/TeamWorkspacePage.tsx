@@ -13,6 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 import { BackendUser } from '../lib/backendSession';
+import { ExpenseReportPanel } from './ExpenseReportPanel';
 import { Document } from '../types/document';
 import {
   addWorkspaceMember,
@@ -482,6 +483,8 @@ export function TeamWorkspacePage({ user, documents, onLogin }: Props) {
               </div>
             ))}
           </div>
+
+          <ExpenseReportPanel key={`${user?.id || ''}:${selected.id}:${selected.role}`} workspaceId={selected.id} canReview={canReviewExpenses} />
 
           <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden">
             <div className="p-5 border-b border-slate-100">

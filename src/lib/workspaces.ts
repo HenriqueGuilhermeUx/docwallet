@@ -262,6 +262,51 @@ export const listWorkspaceExpenses = async (workspaceId: string): Promise<Worksp
   return read<WorkspaceExpenseList>(response, 'Erro ao carregar despesas da empresa.');
 };
 
+export type ExpenseReportGroup = 'trip' | 'employee' | 'costCenter' | 'category';
+
+export interface ExpenseReportAmounts {
+  currency: string;
+  receiptCount: number;
+  missingAmountCount: number;
+  needsReviewCount: number;
+  submittedCount: number;
+  approvedCount: number;
+  rejectedCount: number;
+  approvedCents: number;
+  pendingCents: number;
+  rejectedCents: number;
+}
+
+export interface WorkspaceExpenseReport {
+  role: WorkspaceRole;
+  groupBy: ExpenseReportGroup;
+  start: string;
+  end: string;
+  dateBasis: string;
+  totalsByCurrency: ExpenseReportAmounts[];
+  groups: Array<ExpenseReportAmounts & { groupKey: string; label: string }>;
+}
+
+export const getWorkspaceExpenseReport = async (
+  workspaceId: string,
+  filters: { start: string; end: string; groupBy: ExpenseReportGroup },
+  signal?: AbortSignal,
+): Promise<WorkspaceExpenseReport> => {
+  const query = new URLSearchParams(filters);
+  const response = await fetch(
+    `${api()}/api/workspaces/${encodeURIComponent(workspaceId)}/expenses/report?${query}`,
+    { headers: headers(), signal, cache: 'no-store' },
+  );
+  if (response.status === 404 || response.status === 405) {
+    throw new Error('Relatórios ainda não disponíveis para esta empresa. As despesas recebidas continuam acessíveis abaixo.');
+  }
+  const data = await read<WorkspaceExpenseReport>(response, 'Erro ao gerar relatório.');
+  if (!Array.isArray(data.groups) || !Array.isArray(data.totalsByCurrency)) {
+    throw new Error('Resposta de relatório inválida. Tente novamente.');
+  }
+  return data;
+};
+
 export const updateWorkspaceExpense = async (
   workspaceId: string,
   expenseId: string,
