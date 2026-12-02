@@ -171,6 +171,19 @@ const coreCases: GuideItem[] = [
   },
 ];
 
+const whatsappCommands = [
+  ['MENU', 'Abre a lista de ações do DocWallet no WhatsApp.'],
+  ['DOCUMENTO', 'Explica como mandar PDF ou foto para a Inbox.'],
+  ['DESPESA', 'Inicia prestação de contas da empresa e recebe vários comprovantes.'],
+  ['DESPESAS', 'Mostra as despesas recentes que você enviou.'],
+  ['CONTRATO', 'Cria um contrato conversando: modelo → Parte A → Parte B → objeto.'],
+  ['ASSINATURAS', 'Mostra quantas solicitações de assinatura estão em aberto.'],
+  ['PENDENCIAS', 'Resume alertas documentais e assinaturas pendentes.'],
+  ['EQUIPE', 'Leva para usuários, projetos, documentos e despesas da empresa.'],
+  ['BUSCAR', 'Orienta a localizar documentos na Inbox.'],
+  ['CANCELAR', 'Interrompe uma criação de contrato em andamento.'],
+];
+
 const sectorCases = [
   {
     icon: Building2,
@@ -317,6 +330,42 @@ export function UseCasesGuidePage({ user, onLogin }: Props) {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section id="comandos-whatsapp" className="max-w-6xl mx-auto px-4 pb-12">
+        <div className="rounded-[2rem] bg-emerald-950 text-white p-7 sm:p-9">
+          <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-7">
+            <div>
+              <div className="inline-flex items-center gap-2 text-emerald-200 font-black text-sm">
+                <MessageCircle size={18} /> WHATSAPP OPERACIONAL
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black mt-3">O app cabe dentro de uma conversa.</h2>
+              <p className="text-emerald-100 mt-4 leading-relaxed">
+                Depois de vincular seu número, escreva <strong>MENU</strong> para abrir as opções interativas. Você também pode usar os comandos diretamente.
+              </p>
+              <div className="mt-6 rounded-2xl bg-white/10 border border-white/10 p-4">
+                <div className="flex gap-3">
+                  <ShieldCheck className="text-emerald-300 shrink-0" size={22} />
+                  <div>
+                    <p className="font-black">Documento pessoal continua pessoal.</p>
+                    <p className="text-sm text-emerald-100 mt-1">
+                      Um PDF ou foto comum vai para sua Inbox. Ele só entra no workspace da empresa quando você inicia explicitamente <strong>DESPESA</strong> ou compartilha com a equipe.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-2">
+              {whatsappCommands.map(([command, description]) => (
+                <div key={command} className="rounded-2xl bg-white text-slate-950 p-4">
+                  <code className="text-sm font-black text-emerald-700">{command}</code>
+                  <p className="text-sm text-slate-600 mt-2">{description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
