@@ -307,6 +307,41 @@ export const getWorkspaceExpenseReport = async (
   return data;
 };
 
+export interface ExpenseDuplicateReceipt {
+  expenseId: string;
+  documentId: string;
+  employeeId: string;
+  documentName: string;
+  amountCents: number | null;
+  currency: string;
+  status: WorkspaceExpense['status'];
+  createdAt: string;
+}
+
+export interface ExpenseDuplicateReport {
+  groups: Array<{ reason: string; matchCount: number; receipts: ExpenseDuplicateReceipt[] }>;
+  hasMore: boolean;
+  matchType: string;
+  reviewRequired: boolean;
+}
+
+export const getWorkspaceExpenseDuplicates = async (
+  workspaceId: string, signal?: AbortSignal,
+): Promise<ExpenseDuplicateReport> => {
+  const response = await fetch(
+    `${api()}/api/workspaces/${encodeURIComponent(workspaceId)}/expenses/duplicates`,
+    { headers: headers(), signal, cache: 'no-store' },
+  );
+  if (response.status === 404 || response.status === 405) {
+    throw new Error('Consulta de duplicidades indisponível. As despesas continuam acessíveis.');
+  }
+  const data = await read<ExpenseDuplicateReport>(response, 'Erro ao consultar possíveis duplicidades.');
+  if (!Array.isArray(data.groups) || data.groups.some(group => !Array.isArray(group.receipts))) {
+    throw new Error('Resposta inválida. Tente novamente.');
+  }
+  return data;
+};
+
 export const updateWorkspaceExpense = async (
   workspaceId: string,
   expenseId: string,
