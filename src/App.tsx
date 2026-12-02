@@ -29,6 +29,7 @@ import { TeamWorkspacePage } from './components/TeamWorkspacePage';
 import { PlansPage } from './components/PlansPage';
 import { OnboardingPrompt } from './components/OnboardingPrompt';
 import { NexOfficeConnectFlow } from './components/NexOfficeConnectFlow';
+import { UseCasesGuidePage } from './components/UseCasesGuidePage';
 import { requireApiUrl } from './lib/apiBase';
 
 type IcpNextParty = {
@@ -328,6 +329,8 @@ function App() {
       <a href="/assinaturas" className="hover:text-slate-600">Assinaturas</a>
       <a href="/modelos" className="hover:text-slate-600">Contratos</a>
       <a href="/equipe" className="hover:text-slate-600">Equipe</a>
+      <a href="/como-usar" className="hover:text-slate-600">Como usar</a>
+      <a href="/casos-de-uso" className="hover:text-slate-600">Casos de uso</a>
       <a href="/planos" className="hover:text-slate-600">Planos</a>
       <a href="/validar-documento" className="hover:text-slate-600">Validar grátis</a>
       <a href="/verificar-certificado" className="hover:text-slate-600">Verificar certificado</a>
@@ -346,6 +349,18 @@ function App() {
           <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-slate-500">Carregando...</p>
         </div>
+      </div>
+    );
+  }
+
+  if (window.location.pathname === '/como-usar' || window.location.pathname === '/casos-de-uso') {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header onAddClick={handleAddClick} user={user} onLogout={handleHeaderAction} />
+        <UseCasesGuidePage user={window.location.pathname === '/como-usar' ? user : null} onLogin={() => setShowAuthModal(true)} />
+        {footer}
+        {showAuthModal && <AuthModal linkingNexaId={nexaLinkRequired} isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} onSuccess={() => {}} />}
+        {toast && <Toast message={toast.message} type={toast.type} />}
       </div>
     );
   }
