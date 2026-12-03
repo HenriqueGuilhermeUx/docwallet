@@ -62,6 +62,8 @@ const coreCases: GuideItem[] = [
       'No WhatsApp, escreve DESPESA e escolhe a empresa, se participar de mais de uma.',
       'Envia foto ou PDF do comprovante. Pode mandar vários em sequência.',
       'O gestor acompanha na aba Equipe → Despesas e aprova ou rejeita.',
+      'Consulte relatórios por viagem, funcionário e centro de custo; exporte CSV e revise possíveis duplicidades.',
+      'Administradores podem configurar limites por categoria e moeda. Os alertas não rejeitam automaticamente.'
     ],
     whatsapp: [
       'DESPESA',
@@ -80,14 +82,14 @@ const coreCases: GuideItem[] = [
     steps: [
       'Pelo site, escolha um modelo; pelo WhatsApp, escreva CONTRATO e selecione o tipo na lista.',
       'Informe Parte A, Parte B e o objeto/condições principais.',
-      'O DocWallet cria o contrato na sua conta para revisão.',
+      'No WhatsApp, confira os dados e confirme a criação da minuta; no site, revise o conteúdo completo.'
       'Depois, leve o documento para o fluxo de assinatura e acompanhe as partes.',
     ],
     whatsapp: [
       'CONTRATO',
       'Escolha o modelo na lista.',
       'Responda Parte A → Parte B → objeto/condições.',
-      'O contrato é criado na sua conta.',
+      'Confira os dados, confirme a minuta ou edite as condições antes de criar.'
     ],
     actionLabel: 'Criar contrato',
     actionHref: '/modelos',
@@ -147,7 +149,7 @@ const coreCases: GuideItem[] = [
     icon: Search,
     tone: 'bg-cyan-50 text-cyan-700 border-cyan-100',
     steps: [
-      'Use a busca da Inbox para localizar o arquivo.',
+      'Use a busca da Inbox para localizar o arquivo, ou envie BUSCAR seguido de nome, tipo ou emissor pelo WhatsApp vinculado.'
       'Em empresas, use pessoa, projeto, missão ou cliente para organizar o contexto.',
       'Baixe ou compartilhe o original quando precisar.',
     ],
@@ -176,11 +178,14 @@ const whatsappCommands = [
   ['DOCUMENTO', 'Explica como mandar PDF ou foto para a Inbox.'],
   ['DESPESA', 'Inicia prestação de contas da empresa e recebe vários comprovantes.'],
   ['DESPESAS', 'Mostra as despesas recentes que você enviou.'],
-  ['CONTRATO', 'Cria um contrato conversando: modelo → Parte A → Parte B → objeto.'],
+  ['CONTRATO', 'Cria uma minuta: modelo → Parte A → Parte B → condições → revisão e confirmação.'],
+  ['CONFIRMAR MINUTA', 'Confirma os dados revisados sem assinar nem enviar a terceiros.'],
+  ['EDITAR CONDIÇÕES', 'Permite corrigir os dados de condições antes da confirmação.'],
   ['ASSINATURAS', 'Mostra quantas solicitações de assinatura estão em aberto.'],
   ['PENDENCIAS', 'Resume alertas documentais e assinaturas pendentes.'],
   ['EQUIPE', 'Leva para usuários, projetos, documentos e despesas da empresa.'],
-  ['BUSCAR', 'Orienta a localizar documentos na Inbox.'],
+  ['BUSCAR contrato Alpha', 'Busca documentos da sua conta pessoal pelo nome, tipo ou emissor.'],
+  ['SAIR', 'Encerra o modo de despesas da empresa.'],
   ['CANCELAR', 'Interrompe uma criação de contrato em andamento.'],
 ];
 
