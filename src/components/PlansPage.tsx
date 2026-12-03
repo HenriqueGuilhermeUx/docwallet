@@ -66,15 +66,15 @@ export function PlansPage({ user, onLogin }: Props) {
   }, [payment?.qr_code_image]);
 
   const choose = async (planId: GrowthPlan['id']) => {
+    if (planId === 'business') {
+      window.location.href = 'mailto:corporate@alternativeventures.com.br?subject=DocWallet%20Business%20-%20Proposta';
+      return;
+    }
     if (!user) {
       onLogin();
       return;
     }
     if (planId === 'free') return;
-    if (planId === 'business') {
-      window.location.href = '/empresas';
-      return;
-    }
     setWorkingPlan(planId);
     setError('');
     try {
