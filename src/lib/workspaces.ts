@@ -342,6 +342,65 @@ export const getWorkspaceExpenseDuplicates = async (
   return data;
 };
 
+export interface ExpensePolicyLimit {
+  category: string;
+  currency: string;
+  maxReceiptCents: number;
+  updatedAt?: string | null;
+}
+
+export interface ExpensePolicyFinding {
+  expenseId: string;
+  documentName: string;
+  category: string;
+  currency: string;
+  amountCents: number | null;
+  maxReceiptCents: number;
+  status: WorkspaceExpense['status'];
+  reason: 'missing_amount' | 'over_limit';
+}
+
+export interface ExpensePolicyReview {
+  mode: 'advisory';
+  policyBasis: 'current';
+  hasMore: boolean;
+  findings: ExpensePolicyFinding[];
+}
+
+const expensePolicyBase = (workspaceId: string) =>
+  `${api()}/api/workspaces/${encodeURIComponent(workspaceId)}/expenses`;
+
+export const getWorkspaceExpensePolicies = async (workspaceId: string, signal?: AbortSignal) => {
+  const response = await fetch(expensePolicyBase(workspaceId) + '/policies', {
+    headers: headers(), signal, cache: 'no-store',
+  });
+  if (response.status === 404 || response.status === 405) {
+    throw new Error('Políticas ainda indisponíveis para esta empresa.');
+  }
+  const data = await read<{ limits: ExpensePolicyLimit[] }>(response, 'Erro ao consultar políticas.');
+  if (!Array.isArray(data.limits)) throw new Error('Resposta de políticas inválida.');
+  return data.limits;
+};
+
+export const getWorkspaceExpenseCompliance = async (workspaceId: string, signal?: AbortSignal) => {
+  const response = await fetch(expensePolicyBase(workspaceId) + '/compliance', {
+    headers: headers(), signal, cache: 'no-store',
+  });
+  const data = await read<ExpensePolicyReview>(response, 'Erro ao consultar conformidade.');
+  if (!Array.isArray(data.findings)) throw new Error('Resposta de conformidade inválida.');
+  return data;
+};
+
+export const setWorkspaceExpensePolicy = async (
+  workspaceId: string, category: string, currency: string, maxReceiptCents: number | null,
+) => {
+  const response = await fetch(expensePolicyBase(workspaceId) + '/policies/' +
+    encodeURIComponent(category) + '/' + encodeURIComponent(currency), {
+    method: 'PUT', headers: headers(true), body: JSON.stringify({ maxReceiptCents }),
+  });
+  return read<{ success: boolean }>(response, 'Erro ao salvar política.');
+};
+
 export const updateWorkspaceExpense = async (
   workspaceId: string,
   expenseId: string,
