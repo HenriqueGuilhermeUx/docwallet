@@ -15,6 +15,7 @@ import {
 import { BackendUser } from '../lib/backendSession';
 import { ExpenseReportPanel } from './ExpenseReportPanel';
 import { ExpenseDuplicatePanel } from './ExpenseDuplicatePanel';
+import { ExpensePolicyPanel } from './ExpensePolicyPanel';
 import { Document } from '../types/document';
 import {
   addWorkspaceMember,
@@ -487,6 +488,7 @@ export function TeamWorkspacePage({ user, documents, onLogin }: Props) {
 
           <ExpenseReportPanel key={`${user?.id || ''}:${selected.id}:${selected.role}`} workspaceId={selected.id} canReview={canReviewExpenses} />
           {canReviewExpenses && <ExpenseDuplicatePanel key={`${user?.id || ''}:${selected.id}:${selected.role}`} workspaceId={selected.id} />}
+          {canReviewExpenses && <ExpensePolicyPanel key={`${user?.id || ''}:${selected.id}:${selected.role}`} workspaceId={selected.id} canEdit={canManageTeam} />}
 
           <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden">
             <div className="p-5 border-b border-slate-100">
