@@ -82,7 +82,7 @@ const coreCases: GuideItem[] = [
     steps: [
       'Pelo site, escolha um modelo; pelo WhatsApp, escreva CONTRATO e selecione o tipo na lista.',
       'Informe Parte A, Parte B e o objeto/condições principais.',
-      'No WhatsApp, confira os dados e confirme a criação da minuta; no site, revise o conteúdo completo.'
+      'No WhatsApp, confira os dados e confirme a criação da minuta; no site, revise o conteúdo completo.',
       'Depois, leve o documento para o fluxo de assinatura e acompanhe as partes.',
     ],
     whatsapp: [
@@ -149,7 +149,7 @@ const coreCases: GuideItem[] = [
     icon: Search,
     tone: 'bg-cyan-50 text-cyan-700 border-cyan-100',
     steps: [
-      'Use a busca da Inbox para localizar o arquivo, ou envie BUSCAR seguido de nome, tipo ou emissor pelo WhatsApp vinculado.'
+      'Use a busca da Inbox para localizar o arquivo, ou envie BUSCAR seguido de nome, tipo ou emissor pelo WhatsApp vinculado.',
       'Em empresas, use pessoa, projeto, missão ou cliente para organizar o contexto.',
       'Baixe ou compartilhe o original quando precisar.',
     ],
