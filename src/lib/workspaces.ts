@@ -401,6 +401,50 @@ export const setWorkspaceExpensePolicy = async (
   return read<{ success: boolean }>(response, 'Erro ao salvar política.');
 };
 
+export interface TripBudgetInput {
+  tripLabel: string;
+  currency: string;
+  start: string;
+  end: string;
+  budgetCents: number | null;
+}
+export interface TripBudget extends Omit<TripBudgetInput, 'budgetCents'> {
+  budgetCents: number;
+  receiptCount: number;
+  approvedCents: number;
+  pendingCents: number;
+  rejectedCents: number;
+  committedCents: number;
+  remainingKnownCents: number;
+  missingAmountCount: number;
+  overBudget: boolean;
+  incomplete: boolean;
+}
+export interface TripBudgetReport {
+  mode: 'advisory';
+  dateBasis: string;
+  matchBasis: string;
+  hasMore: boolean;
+  budgets: TripBudget[];
+}
+export const getWorkspaceTripBudgets = async (workspaceId: string, signal?: AbortSignal) => {
+  const response = await fetch(expensePolicyBase(workspaceId) + '/trip-budgets', {
+    headers: headers(), signal, cache: 'no-store',
+  });
+  if (response.status === 404 || response.status === 405) {
+    throw new Error('Orçamentos ainda indisponíveis para esta empresa.');
+  }
+  const data = await read<TripBudgetReport>(response, 'Erro ao consultar orçamentos.');
+  if (!Array.isArray(data.budgets)) throw new Error('Resposta de orçamento inválida.');
+  return data;
+};
+export const setWorkspaceTripBudget = async (workspaceId: string, input: TripBudgetInput) => {
+  const response = await fetch(expensePolicyBase(workspaceId) + '/trip-budgets', {
+    method: 'PUT', headers: headers(true), body: JSON.stringify(input),
+  });
+  return read<{ success: boolean }>(response, 'Erro ao salvar orçamento.');
+};
+
 export const updateWorkspaceExpense = async (
   workspaceId: string,
   expenseId: string,
