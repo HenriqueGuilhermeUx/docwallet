@@ -36,6 +36,22 @@ export function WhatsAppInboxCard() {
     load().catch(() => undefined);
   }, []);
 
+  // Depois de mostrar o código, confere sozinho se o número já foi ligado.
+  useEffect(() => {
+    if (!link || status?.phoneLinked) return;
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      tries += 1;
+      getWhatsAppStatus()
+        .then((next) => {
+          setStatus(next);
+          if (next.phoneLinked || tries > 40) window.clearInterval(timer);
+        })
+        .catch(() => undefined);
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [link, status?.phoneLinked]);
+
   const waUrl = useMemo(() => {
     if (!link) return '';
     const phone = link.businessDisplayNumber.replace(/\D/g, '');
@@ -122,10 +138,9 @@ export function WhatsAppInboxCard() {
           <MessageCircle size={22} />
         </div>
         <div className="flex-1">
-          <p className="text-xs font-black uppercase tracking-wide text-emerald-700">Nova entrada da Inbox</p>
-          <h2 className="font-black text-slate-950 text-xl mt-1">Mande documentos pelo WhatsApp.</h2>
+          <h2 className="font-black text-slate-950 text-xl">Use o DocWallet pelo WhatsApp</h2>
           <p className="text-sm text-slate-600 mt-2">
-            Vincule seu número uma vez. Depois, PDFs e imagens enviados ao DocWallet aparecem na sua Inbox e entram no mesmo fluxo de análise.
+            Ligue seu número uma vez. Depois é só mandar foto de comprovante, PDF ou perguntar "cadê o contrato do João?".
           </p>
 
           {!link ? (
@@ -136,11 +151,11 @@ export function WhatsAppInboxCard() {
               className="mt-4 min-h-11 px-4 rounded-xl bg-emerald-600 text-white font-bold inline-flex items-center gap-2 disabled:opacity-50"
             >
               {working && <Loader2 size={16} className="animate-spin" />}
-              Vincular meu WhatsApp
+              Ligar meu WhatsApp
             </button>
           ) : (
             <div className="mt-4 rounded-2xl bg-white border border-emerald-100 p-4">
-              <p className="text-sm font-bold text-slate-900">Envie esta mensagem pelo seu WhatsApp:</p>
+              <p className="text-sm font-bold text-slate-900">Toque em Abrir WhatsApp e envie a mensagem que já vem escrita:</p>
               <div className="mt-2 flex gap-2">
                 <code className="flex-1 rounded-xl bg-slate-950 text-white px-3 py-2 text-sm font-bold">{link.message}</code>
                 <button
@@ -167,7 +182,7 @@ export function WhatsAppInboxCard() {
                   disabled={working}
                   className="min-h-11 px-4 rounded-xl bg-slate-100 text-slate-800 font-bold inline-flex items-center justify-center gap-2"
                 >
-                  <RefreshCw size={16} /> Já enviei — verificar
+                  <RefreshCw size={16} /> Já enviei
                 </button>
               </div>
             </div>
