@@ -132,7 +132,7 @@
 }
 
 @media (max-width: 520px) {
-  .dw-stamp { top: 12px; margin-top: 0; right: 10px; font-size: 16px; padding: 0.2rem 0.5rem; border-width: 2px; }
+  .dw-stamp { top: 44px; margin-top: 0; right: 10px; font-size: 16px; padding: 0.2rem 0.5rem; border-width: 2px; }
 }
 
 /* A única animação da página: a conversa acontece e o carimbo cai. */
