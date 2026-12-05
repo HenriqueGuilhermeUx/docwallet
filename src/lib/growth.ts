@@ -133,11 +133,31 @@ export const getSubscription = async (): Promise<Subscription> => {
   return data.subscription;
 };
 
-export const createPlanPixPayment = async (plan: 'pro' | 'team'): Promise<Payment> => {
+export interface PlanUsage {
+  plan: 'free' | 'pro' | 'team' | 'business' | 'partner';
+  planName: string;
+  source: 'paid' | 'trial' | 'legacy_grace' | 'team_member' | 'manual' | 'nexoffice' | 'free' | string;
+  isAccountOwner: boolean;
+  until: string | null;
+  period: string;
+  limits: { documents: number | null; signatures: number | null; icp: number | null; whatsapp: number | null; seats: number | null };
+  usage: { documents: number; signatures: number; icp: number; whatsapp: number; seats: number };
+  credits: { signatures: number; icp: number; whatsapp: number };
+  features: { whatsapp: boolean; workspace: boolean; expenses: boolean };
+}
+
+export const getPlanUsage = async (): Promise<PlanUsage> => {
+  const response = await fetch(`${requireApiUrl()}/api/plan/usage`, { headers: authHeaders() });
+  const data = await parse<{ usage: PlanUsage }>(response, 'Erro ao carregar o uso do plano.');
+  return data.usage;
+};
+
+// product: pro_monthly, pro_annual, team_monthly, team_annual, pack_signatures_20, pack_icp_10, pack_whatsapp_500
+export const createPlanPixPayment = async (product: string, seats?: number): Promise<Payment> => {
   const response = await fetch(`${requireApiUrl()}/api/payments/woovi`, {
     method: 'POST',
     headers: authHeaders(true),
-    body: JSON.stringify({ product_type: `${plan}_monthly` }),
+    body: JSON.stringify({ product_type: product, seats }),
   });
   const data = await parse<{ payment: Payment }>(response, 'Não foi possível criar a cobrança Pix.');
   return data.payment;

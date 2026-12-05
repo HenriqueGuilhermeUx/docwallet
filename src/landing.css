@@ -1,0 +1,188 @@
+/* Página pública do DocWallet. Tokens:
+   papel #F5F6F2, grafite #1C2230, tinta #3046E0, aprovado #0E7C57,
+   marca-texto #FFE76A, linha #D9DCD3 */
+
+.dw-landing {
+  --paper: #f5f6f2;
+  --ink: #1c2230;
+  --ink-soft: #4a5263;
+  --stamp: #3046e0;
+  --stamp-deep: #2233b8;
+  --ok: #0e7c57;
+  --marker: #ffe76a;
+  --rule: #d9dcd3;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.dw-landing h1,
+.dw-landing h2,
+.dw-landing h3,
+.dw-display {
+  font-family: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.dw-landing a:focus-visible,
+.dw-landing button:focus-visible,
+.dw-landing summary:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.dw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.dw-btn:active { transform: translateY(1px); }
+.dw-btn-sm { min-height: 2.75rem; padding: 0 1rem; font-size: 15px; white-space: nowrap; }
+.dw-btn-primary { background: var(--stamp); color: #fff; }
+.dw-btn-primary:hover { background: var(--stamp-deep); }
+.dw-btn-quiet { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.dw-btn-quiet:hover { color: var(--stamp); }
+
+/* --- conversa do hero ------------------------------------------------ */
+
+.dw-chat {
+  background: #e9ebe4;
+  border: 1px solid var(--rule);
+  border-radius: 28px;
+  padding: 1rem;
+  box-shadow: 0 30px 60px -40px rgba(28, 34, 48, 0.45);
+}
+.dw-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.4rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0.9rem;
+}
+.dw-bubble {
+  max-width: 86%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.dw-bubble-me { margin-left: auto; background: #fff; border-bottom-right-radius: 6px; }
+.dw-bubble-bot { background: var(--ink); color: #f3f4f0; border-bottom-left-radius: 6px; }
+.dw-time { display: block; font-size: 11px; opacity: 0.55; margin-top: 0.2rem; text-align: right; }
+
+.dw-receipt-photo {
+  width: 150px;
+  height: 120px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  position: relative;
+  overflow: hidden;
+  transform: rotate(-2deg);
+  box-shadow: inset 0 0 0 1px #e3e4de;
+}
+.dw-receipt-photo i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: #d5d8cf;
+  margin-bottom: 7px;
+}
+
+.dw-expense {
+  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rule);
+  max-width: 92%;
+}
+.dw-marker { background: linear-gradient(transparent 45%, var(--marker) 45%, var(--marker) 92%, transparent 92%); padding: 0 0.15em; }
+
+.dw-stamp {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  margin-top: -26px;
+  padding: 0.3rem 0.7rem 0.25rem;
+  border: 3px solid var(--ok);
+  border-radius: 8px;
+  color: var(--ok);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  transform: rotate(-9deg);
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.55) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 80%, rgba(255,255,255,.5) 0 1.5px, transparent 2.5px);
+}
+
+@media (max-width: 520px) {
+  .dw-stamp { top: 44px; margin-top: 0; right: 10px; font-size: 16px; padding: 0.2rem 0.5rem; border-width: 2px; }
+}
+
+/* A única animação da página: a conversa acontece e o carimbo cai. */
+@media (prefers-reduced-motion: no-preference) {
+  .dw-seq > * { opacity: 0; animation: dw-in 0.35s ease-out forwards; }
+  .dw-seq > *:nth-child(1) { animation-delay: 0.3s; }
+  .dw-seq > *:nth-child(2) { animation-delay: 1.3s; }
+  .dw-seq > *:nth-child(3) { animation-delay: 2.3s; }
+  .dw-seq > *:nth-child(4) { animation-delay: 4.1s; }
+  .dw-seq .dw-stamp { opacity: 0; animation: dw-stamp 0.42s cubic-bezier(.2,.9,.3,1.3) 3.4s forwards; }
+  @keyframes dw-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes dw-stamp {
+    0% { opacity: 0; transform: rotate(-16deg) scale(1.9); }
+    70% { opacity: 0.95; transform: rotate(-8deg) scale(0.96); }
+    100% { opacity: 0.9; transform: rotate(-9deg) scale(1); }
+  }
+}
+
+/* --- livro-razão: você manda / o DocWallet faz ------------------------ */
+
+.dw-ledger { border-top: 2px solid var(--ink); }
+.dw-ledger-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem 2.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 860px) {
+  .dw-ledger-row { grid-template-columns: 5fr 7fr; align-items: baseline; }
+}
+.dw-ledger-in { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 1.45rem; line-height: 1.15; }
+.dw-ledger-out { color: var(--ink-soft); max-width: 62ch; }
+
+/* --- preços --------------------------------------------------------- */
+
+.dw-price-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.dw-price-table th, .dw-price-table td { padding: 0.85rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.dw-price-table tbody th { font-weight: 600; color: var(--ink-soft); width: 26%; }
+.dw-price-table .dw-col-team { background: #fff; border-left: 2px solid var(--stamp); border-right: 2px solid var(--stamp); }
+.dw-price-table thead .dw-col-team { border-top: 2px solid var(--stamp); border-radius: 18px 18px 0 0; }
+.dw-price-table tfoot .dw-col-team { border-bottom: 2px solid var(--stamp); border-radius: 0 0 18px 18px; }
+
+.dw-toggle { display: inline-flex; padding: 4px; border-radius: 999px; background: #e3e5dd; }
+.dw-toggle button { min-height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; font-weight: 700; color: var(--ink-soft); }
+.dw-toggle button[aria-pressed='true'] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(28,34,48,.12); }
+
+.dw-faq details { border-bottom: 1px solid var(--rule); padding: 1.1rem 0; }
+.dw-faq summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.dw-faq summary::-webkit-details-marker { display: none; }
+.dw-faq summary::after { content: '+'; font-weight: 400; font-size: 1.5rem; line-height: 1; color: var(--stamp); }
+.dw-faq details[open] summary::after { content: '–'; }
+.dw-faq p { color: var(--ink-soft); margin-top: 0.6rem; max-width: 68ch; }
