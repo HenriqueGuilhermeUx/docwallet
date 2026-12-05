@@ -2,7 +2,7 @@
 
 ## 📦 Arquivo para Upload
 
-Baixe o arquivo: <filepath>/workspace/docwallet/docwallet_netlify.zip</filepath>
+Gere o build com `npm ci && npm run build` e use a pasta `dist/` (os .zip antigos saíram do repositório).
 
 ## 🚀 Deploy Rápido (2 métodos)
 

@@ -6,7 +6,6 @@ import {
   listBackendDocuments,
   uploadBackendDocument,
   deleteBackendDocument,
-  backendShareLink,
 } from '../lib/backendDocuments';
 import { analyzeDocument } from '../lib/intelligence';
 
@@ -310,20 +309,6 @@ export const useDocumentsWithAuth = () => {
     return documents.filter(doc => doc.category === category).length;
   };
 
-  const createShareLink = async (docId: string): Promise<string> => {
-    try {
-      const link = backendShareLink(docId);
-      showToast('Link de compartilhamento criado!', 'success');
-
-      return link;
-    } catch (error) {
-      console.error('Error creating share link:', error);
-      showToast('Erro ao criar link', 'error');
-
-      return '';
-    }
-  };
-
   const handleLogout = async () => {
     try {
       clearSession();
@@ -353,7 +338,6 @@ export const useDocumentsWithAuth = () => {
     deleteDocument,
     getDocument,
     getCategoryCount,
-    createShareLink,
     handleLogout,
     toast,
     isLoading,

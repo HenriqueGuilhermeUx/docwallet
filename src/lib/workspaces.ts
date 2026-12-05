@@ -460,7 +460,12 @@ export const updateWorkspaceExpense = async (
 };
 
 
-export const workspaceDocumentDownloadUrl = (workspaceId: string, documentId: string) => {
-  const session = encodeURIComponent(readSession() || '');
-  return `${api()}/api/workspaces/${workspaceId}/documents/${documentId}/download?s=${session}`;
+// Pede à API um link temporário (só este arquivo). A sessão não vai na URL.
+export const workspaceDocumentDownloadUrl = async (workspaceId: string, documentId: string): Promise<string> => {
+  const response = await fetch(`${api()}/api/workspaces/${workspaceId}/documents/${documentId}/download-link`, {
+    method: 'POST',
+    headers: headers(),
+  });
+  const data = await read<{ url: string }>(response, 'Erro ao gerar link do arquivo.');
+  return /^https?:\/\//i.test(data.url) ? data.url : `${api()}${data.url}`;
 };
