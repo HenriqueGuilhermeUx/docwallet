@@ -133,7 +133,20 @@ function Pricing({ onStart }: { onStart: () => void }) {
   const [seats, setSeats] = useState(5);
 
   const rows: { label: string; value: (p: PlanInfo) => ReactNode }[] = [
-    { label: 'Usuários', value: (p) => (p.id === 'team' ? `${seats} (5 incluídos, +${brl(cycle === 'monthly' ? p.extraSeatMonthly! : p.extraSeatAnnual!)} por usuário${cycle === 'annual' ? '/ano' : ''})` : p.seats ?? 'Sob medida') },
+    {
+      label: 'Usuários',
+      value: (p) =>
+        p.id === 'team' ? (
+          <span>
+            {seats}
+            <span className="block text-[13px] text-[#4a5263]">
+              5 incluídos, +{brl(cycle === 'monthly' ? p.extraSeatMonthly! : p.extraSeatAnnual!)} cada{cycle === 'annual' ? ' por ano' : ''}
+            </span>
+          </span>
+        ) : (
+          p.seats ?? 'Sob medida'
+        ),
+    },
     { label: 'Documentos guardados', value: (p) => (p.limits.documents == null ? 'Sem limite' : `Até ${p.limits.documents}`) },
     { label: 'Assinaturas eletrônicas por mês', value: (p) => fmtLimit(limitsFor(p, seats).signatures) },
     { label: 'Assinaturas ICP-Brasil por mês', value: (p) => fmtLimit(limitsFor(p, seats).icp) },
@@ -144,17 +157,17 @@ function Pricing({ onStart }: { onStart: () => void }) {
 
   const cta = (p: PlanInfo) =>
     p.id === 'business' ? (
-      <a className="dw-btn border-2 border-[#1c2230] w-full" href="mailto:corporate@alternativeventures.com.br?subject=DocWallet%20Business">Falar com a gente</a>
+      <a className="dw-btn dw-btn-sm border-2 border-[#1c2230] w-full" href="mailto:corporate@alternativeventures.com.br?subject=DocWallet%20Business">Fale conosco</a>
     ) : p.id === 'free' ? (
-      <button type="button" className="dw-btn border-2 border-[#1c2230] w-full" onClick={onStart}>Criar conta grátis</button>
+      <button type="button" className="dw-btn dw-btn-sm border-2 border-[#1c2230] w-full" onClick={onStart}>Criar conta</button>
     ) : (
-      <button type="button" className={`dw-btn w-full ${p.id === 'team' ? 'dw-btn-primary' : 'border-2 border-[#1c2230]'}`} onClick={onStart}>
-        Testar {TRIAL_DAYS} dias grátis
+      <button type="button" className={`dw-btn dw-btn-sm w-full ${p.id === 'team' ? 'dw-btn-primary' : 'border-2 border-[#1c2230]'}`} onClick={onStart}>
+        Testar grátis
       </button>
     );
 
   return (
-    <section id="precos" className="max-w-6xl mx-auto px-5 py-20 sm:py-28">
+    <section id="precos" className="max-w-6xl mx-auto px-5 pt-8 pb-20 sm:pb-28">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
           <h2 className="text-[40px] sm:text-[56px] font-extrabold">Quanto custa</h2>
@@ -177,7 +190,7 @@ function Pricing({ onStart }: { onStart: () => void }) {
               {PLANS.map((p) => (
                 <th key={p.id} scope="col" className={`align-top ${p.id === 'team' ? 'dw-col-team' : ''}`}>
                   <p className="dw-display text-[24px] font-extrabold">{p.name}</p>
-                  <p className="text-[14px] font-normal text-[#4a5263] mt-1 min-h-[42px]">{p.tagline}</p>
+                  <p className="text-[14px] font-normal text-[#4a5263] mt-1 min-h-[66px]">{p.tagline}</p>
                   <div className="mt-4"><PriceCell plan={p} cycle={cycle} seats={seats} /></div>
                   {p.id === 'team' && <SeatStepper seats={seats} setSeats={setSeats} />}
                 </th>
@@ -233,7 +246,7 @@ function Pricing({ onStart }: { onStart: () => void }) {
             <li key={pack.id}>
               <span className="font-bold">{pack.label}</span>
               <br />
-              <span className="text-[#4a5263]">{brl(pack.price)} no Pix, sem prazo para usar</span>
+              <span className="text-[#4a5263]">{brl(pack.price)}, não vence</span>
             </li>
           ))}
         </ul>
@@ -293,8 +306,9 @@ export function LandingPage({ onStart, onLogin }: Props) {
         {/* Hero */}
         <section className="max-w-6xl mx-auto px-5 pt-8 pb-20 sm:pt-14 sm:pb-28 grid lg:grid-cols-[7fr_5fr] gap-14 items-center">
           <div>
-            <h1 className="text-[52px] sm:text-[80px] lg:text-[92px] font-extrabold">
-              Manda no WhatsApp. O DocWallet resolve.
+            <h1 className="text-[50px] sm:text-[76px] lg:text-[84px] font-extrabold">
+              <span className="block">Manda no WhatsApp.</span>
+              <span className="block">O DocWallet resolve.</span>
             </h1>
             <p className="mt-7 text-[19px] sm:text-[21px] text-[#4a5263] max-w-[34ch]">
               Comprovante vira despesa aprovada. Contrato volta assinado. Documento fica guardado e avisa antes de vencer.
@@ -364,7 +378,7 @@ export function LandingPage({ onStart, onLogin }: Props) {
                   ].map(([what, who, value, status]) => (
                     <tr key={what} className="border-t border-[#d9dcd3]">
                       <td className="py-2.5">{what}<span className="block text-[13px] text-[#4a5263]">{who}</span></td>
-                      <td className="py-2.5 text-right tabular-nums font-semibold">{value}</td>
+                      <td className="py-2.5 text-right tabular-nums font-semibold whitespace-nowrap">{value}</td>
                       <td className={`py-2.5 pl-4 text-right text-[13px] font-bold ${status === 'Aprovado' ? 'text-[#0e7c57]' : status === 'Pendente' ? 'text-[#3046e0]' : 'text-[#b3261e]'}`}>{status}</td>
                     </tr>
                   ))}
@@ -408,9 +422,9 @@ export function LandingPage({ onStart, onLogin }: Props) {
         </section>
 
         {/* FAQ */}
-        <section className="max-w-4xl mx-auto px-5 py-20">
+        <section className="max-w-6xl mx-auto px-5 py-20">
           <h2 className="text-[36px] sm:text-[48px] font-extrabold">Perguntas que sempre aparecem</h2>
-          <div className="dw-faq mt-8">
+          <div className="dw-faq mt-8 max-w-3xl">
             {FAQ.map((item) => (
               <details key={item.q}>
                 <summary>{item.q}</summary>
@@ -437,7 +451,7 @@ export function LandingPage({ onStart, onLogin }: Props) {
           <a href="/modelos" className="hover:text-[#1c2230]">Modelos de contrato</a>
           <a href="/casos-de-uso" className="hover:text-[#1c2230]">Casos de uso</a>
           <a href="/validar-documento" className="hover:text-[#1c2230]">Validar documento</a>
-          <a href="/verificar-certificado" className="hover:text-[#1c2230]">Verificar assinatura</a>
+          <a href="/verificar-certificado" className="hover:text-[#1c2230]">Verificar certificado</a>
           <a href="/empresas" className="hover:text-[#1c2230]">Empresas</a>
           <a href="/privacy" className="hover:text-[#1c2230]">Privacidade</a>
           <a href="/terms" className="hover:text-[#1c2230]">Termos</a>

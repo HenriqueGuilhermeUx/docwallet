@@ -47,6 +47,7 @@
   transition: background-color 0.15s ease, transform 0.1s ease;
 }
 .dw-btn:active { transform: translateY(1px); }
+.dw-btn-sm { min-height: 2.75rem; padding: 0 1rem; font-size: 15px; white-space: nowrap; }
 .dw-btn-primary { background: var(--stamp); color: #fff; }
 .dw-btn-primary:hover { background: var(--stamp-deep); }
 .dw-btn-quiet { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
@@ -128,6 +129,10 @@
   background:
     radial-gradient(circle at 20% 30%, rgba(255,255,255,.55) 0 2px, transparent 3px),
     radial-gradient(circle at 70% 80%, rgba(255,255,255,.5) 0 1.5px, transparent 2.5px);
+}
+
+@media (max-width: 520px) {
+  .dw-stamp { top: 12px; margin-top: 0; right: 10px; font-size: 16px; padding: 0.2rem 0.5rem; border-width: 2px; }
 }
 
 /* A única animação da página: a conversa acontece e o carimbo cai. */
