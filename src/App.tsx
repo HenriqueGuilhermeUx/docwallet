@@ -12,7 +12,8 @@ import { AlertCircle, CheckCircle, Copy, Loader2, Send } from 'lucide-react';
 import { DIDWallet } from './components/DIDWallet';
 import { ShareModal } from './components/ShareModal';
 import { PublicDoc } from './components/PublicDoc';
-import { ProductHomeV2 } from './components/ProductHomeV2';
+import { LandingPage } from './components/LandingPage';
+import { PlanUsageStrip } from './components/PlanUsageStrip';
 import { WorkspaceHome } from './components/WorkspaceHome';
 import { CertificatePage } from './components/CertificatePage';
 import { SignPage } from './components/SignPage';
@@ -275,6 +276,7 @@ function App() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [selectedDocument, setSelectedDocument] = useState<Document | null>(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [showBlockchainModal, setShowBlockchainModal] = useState(false);
   const [showDIDWallet, setShowDIDWallet] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
@@ -426,6 +428,21 @@ function App() {
     );
   }
 
+  if (!user && window.location.pathname === '/' && !new URLSearchParams(window.location.search).get('nexoffice_connect')) {
+    return (
+      <>
+        <LandingPage
+          onStart={() => { setAuthMode('register'); setShowAuthModal(true); }}
+          onLogin={() => { setAuthMode('login'); setShowAuthModal(true); }}
+        />
+        {showAuthModal && (
+          <AuthModal key={authMode} initialMode={authMode} linkingNexaId={nexaLinkRequired} isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} onSuccess={() => {}} />
+        )}
+        {toast && <Toast message={toast.message} type={toast.type} />}
+      </>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <Header
@@ -436,9 +453,10 @@ function App() {
 
       <NexOfficeConnectFlow user={user} onLogin={() => setShowAuthModal(true)} />
       {user && <OnboardingPrompt />}
+      {user && <PlanUsageStrip />}
 
       {!user ? (
-        <ProductHomeV2 onStart={() => setShowAuthModal(true)} />
+        <LandingPage onStart={() => setShowAuthModal(true)} onLogin={() => setShowAuthModal(true)} />
       ) : (
         <WorkspaceHome
           allDocuments={allDocuments}
