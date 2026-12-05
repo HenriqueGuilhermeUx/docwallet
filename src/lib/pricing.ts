@@ -46,7 +46,7 @@ export const PLANS: PlanInfo[] = [
     monthly: 4990,
     annual: 49900,
     seats: 1,
-    limits: { documents: null, signatures: 30, icp: 5, whatsapp: 300 },
+    limits: { documents: null, signatures: 30, icp: 10, whatsapp: 300 },
     workspace: false,
   },
   {
@@ -59,7 +59,7 @@ export const PLANS: PlanInfo[] = [
     extraSeatMonthly: 1490,
     extraSeatAnnual: 14900,
     perExtraSeat: { signatures: 10, whatsapp: 150 },
-    limits: { documents: null, signatures: 100, icp: 20, whatsapp: 1500 },
+    limits: { documents: null, signatures: 100, icp: 40, whatsapp: 1500 },
     workspace: true,
   },
   {
@@ -76,7 +76,7 @@ export const PLANS: PlanInfo[] = [
 
 export const PACKS = [
   { id: 'pack_signatures_20', kind: 'signatures', label: '+20 assinaturas eletrônicas', price: 1990 },
-  { id: 'pack_icp_10', kind: 'icp', label: '+10 assinaturas ICP-Brasil', price: 2490 },
+  { id: 'pack_icp_10', kind: 'icp', label: '+10 assinaturas ICP-Brasil', price: 990 },
   { id: 'pack_whatsapp_500', kind: 'whatsapp', label: '+500 mensagens de WhatsApp', price: 2990 },
 ] as const;
 
