@@ -175,7 +175,7 @@ export function BusinessPage() {
           <div className="rounded-3xl bg-indigo-600 text-white p-6">
             <p className="text-xs font-black uppercase tracking-wide text-indigo-100">Plano Equipe</p>
             <p className="text-3xl font-black mt-2">R$ 99,90<span className="text-sm font-semibold text-indigo-100">/mês</span></p>
-            <p className="text-sm text-indigo-100 mt-3">Usuários, projetos/missões, despesas e visão do gestor. Renovação mensal via Pix nesta primeira versão.</p>
+            <p className="text-sm text-indigo-100 mt-3">5 usuários incluídos, +R$ 14,90 por usuário. Despesas com aprovação, projetos e painel do gestor. Pix mensal ou anual, com 14 dias grátis para testar.</p>
             <a href="/planos" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white text-indigo-700 px-4 py-3 font-black">
               Ver planos <ArrowRight size={17} />
             </a>

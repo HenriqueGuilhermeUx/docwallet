@@ -4,7 +4,11 @@ import { Capacitor } from '@capacitor/core';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import App from './App';
 import { NativeDocWalletApp } from './components/NativeDocWalletApp';
+import { UpgradeModal } from './components/UpgradeModal';
 import './index.css';
+import { installPlanLimitInterceptor } from './lib/planLimit';
+
+installPlanLimitInterceptor();
 
 const configureNativeStatusBar = async () => {
   if (!Capacitor.isNativePlatform()) return;
@@ -28,5 +32,6 @@ const useNativeWorkspace = Capacitor.isNativePlatform() && nativeWorkspacePaths.
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     {useNativeWorkspace ? <NativeDocWalletApp initialPath={window.location.pathname} /> : <App />}
+    <UpgradeModal />
   </React.StrictMode>,
 );
