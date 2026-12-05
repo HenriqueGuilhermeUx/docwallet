@@ -52,6 +52,7 @@ import {
   formatProofDisplay,
   ZK_PROOF_TYPES
 } from '../lib/zkp';
+import { legacyPlaintextDids, migrateLegacyKeys, openPrivateKey, sealPrivateKey, validatePassphrase } from '../lib/didKeyVault';
 import { didit, DiditVerificationResult, DiditCredential } from '../lib/didit';
 
 interface DIDWalletProps {
@@ -93,7 +94,18 @@ export function DIDWallet({ isOpen, onClose }: DIDWalletProps) {
     }
   }, [isOpen]);
 
+  const [legacyKeys, setLegacyKeys] = useState(0);
+  const protectLegacyKeys = async () => {
+    const passphrase = window.prompt('Crie uma senha (mín. 8 caracteres) para cifrar as chaves das suas identidades:');
+    if (!validatePassphrase(passphrase)) return alert('Senha muito curta.');
+    const count = await migrateLegacyKeys(passphrase);
+    setLegacyKeys(0);
+    alert(`${count} chave(s) protegida(s).`);
+    loadData();
+  };
+
   const loadData = () => {
+    setLegacyKeys(legacyPlaintextDids().length);
     // Load stored DIDs
     const storedDids = listStoredDIDs();
     const didData = storedDids.map(did => ({
@@ -121,21 +133,19 @@ export function DIDWallet({ isOpen, onClose }: DIDWalletProps) {
         did = createDIDEthr(address);
       }
 
+      const passphrase = window.prompt('Crie uma senha (mín. 8 caracteres) para proteger a chave desta identidade. Sem ela não dá para emitir credenciais, e ela não pode ser recuperada.');
+      if (!validatePassphrase(passphrase)) throw new Error('Senha muito curta. A identidade não foi criada.');
       const document = createDIDDocument(did, publicKey, privateKey);
 
-      // Store DID locally
-      localStorage.setItem(`did_${did}`, JSON.stringify({
-        ...document,
-        privateKey // Note: In production, encrypt this!
-      }));
-
-      // Also store private key separately
-      localStorage.setItem(`did_private_${did}`, privateKey);
+      // Chave privada só cifrada (AES-GCM + PBKDF2); o documento público fica sem ela.
+      await sealPrivateKey(did, privateKey, passphrase);
+      localStorage.setItem(`did_${did}`, JSON.stringify(document));
 
       loadData();
       setShowCreateModal(false);
     } catch (error) {
       console.error('Error creating DID:', error);
+      alert((error as Error).message || 'Não foi possível criar a identidade.');
     }
     setLoading(false);
   };
@@ -153,8 +163,10 @@ export function DIDWallet({ isOpen, onClose }: DIDWalletProps) {
         ...(credentialForm.type === 'KYCAccreditationCredential' && { accreditedAt: new Date().toISOString() })
       };
 
-      // Get issuer private key
-      const issuerPrivateKey = localStorage.getItem(`did_private_${issuerDid}`) || 'default';
+      // Abre a chave do emissor com a senha (nunca usa chave padrão).
+      const passphrase = window.prompt('Senha da identidade para assinar a credencial:');
+      if (!passphrase) throw new Error('Senha necessária para emitir a credencial.');
+      const issuerPrivateKey = await openPrivateKey(issuerDid, passphrase);
 
       const credential = await issueCredential(
         issuerDid,
@@ -170,6 +182,7 @@ export function DIDWallet({ isOpen, onClose }: DIDWalletProps) {
       setCredentialForm({ type: 'PersonCredential', name: '', cpf: '', birthDate: '', country: '' });
     } catch (error) {
       console.error('Error creating credential:', error);
+      alert((error as Error).message || 'Não foi possível emitir a credencial.');
     }
     setLoading(false);
   };
@@ -235,7 +248,7 @@ export function DIDWallet({ isOpen, onClose }: DIDWalletProps) {
             </div>
             <div>
               <h2 className="text-xl font-bold text-white">Identidade Auto-Soberana</h2>
-              <p className="text-white/80 text-sm">DIDs + Credenciais Verificaveis + ZKPs</p>
+              <p className="text-white/80 text-sm">DIDs + Credenciais Verificáveis (recurso experimental)</p>
             </div>
           </div>
           <button onClick={onClose} className="text-white/80 hover:text-white">
@@ -243,12 +256,19 @@ export function DIDWallet({ isOpen, onClose }: DIDWalletProps) {
           </button>
         </div>
 
+        {legacyKeys > 0 && (
+          <div className="flex flex-wrap items-center gap-3 bg-red-50 px-6 py-3 text-sm text-red-800">
+            <span className="flex-1">{legacyKeys} identidade(s) com chave privada sem proteção neste navegador.</span>
+            <button onClick={() => void protectLegacyKeys()} className="rounded-lg bg-red-600 px-3 py-1.5 font-semibold text-white hover:bg-red-700">Proteger com senha</button>
+          </div>
+        )}
+
         {/* Tabs */}
         <div className="flex border-b">
           {[
             { key: 'identities', label: 'Identidades', icon: User },
             { key: 'credentials', label: 'Credenciais', icon: Shield },
-            { key: 'proofs', label: 'Provas ZK', icon: Zap },
+            { key: 'proofs', label: 'Provas (demo)', icon: Zap },
             { key: 'create', label: 'Criar', icon: Plus }
           ].map(tab => (
             <button
@@ -416,9 +436,9 @@ export function DIDWallet({ isOpen, onClose }: DIDWalletProps) {
 
               <div className="bg-amber-50 rounded-xl p-4 mb-4">
                 <p className="text-sm text-amber-800">
-                  <strong>Privacidade Total:</strong> Provas ZK permitem que você prove coisas sobre si mesmo
-                  sem revelar os dados reais. Por exemplo, provar que tem mais de 18 anos sem mostrar
-                  sua data de nascimento.
+                  <strong>Demonstração:</strong> estas provas de atributo (ex.: “maior de 18”) ainda não são
+                  provas de conhecimento zero criptográficas e não devem ser usadas como garantia para
+                  terceiros. Servem para testar o fluxo.
                 </p>
               </div>
 
@@ -427,7 +447,7 @@ export function DIDWallet({ isOpen, onClose }: DIDWalletProps) {
                   <Zap className="mx-auto text-slate-400 mb-4" size={48} />
                   <p className="text-slate-600 mb-4">Nenhuma prova gerada</p>
                   <p className="text-slate-500 text-sm">
-                    Gere provas para usar em aplicacoes que aceitam ZKP
+                    Gere uma prova de atributo para testar o fluxo
                   </p>
                 </div>
               ) : (
