@@ -1,7 +1,7 @@
 /**
- * Zero-Knowledge Proofs (ZKP) Library
- * Simplified implementation for on-chain verification
- * In production, use circom + snarkjs for real ZK proofs
+ * Provas de atributo — DEMONSTRAÇÃO.
+ * Isto NÃO é prova de conhecimento zero: são hashes/commitments simples, sem circuito
+ * nem verificador. Não anunciar como ZKP. Para ZK real: circom + snarkjs (ou similar).
  */
 
 // Browser-compatible crypto using crypto-browserify

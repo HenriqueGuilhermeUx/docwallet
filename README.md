@@ -22,10 +22,10 @@
 - [x] Sistema de créditos para transações
 - [x] Histórico de operações
 
-### Identidade (DID/VC/ZKP)
-- [x] Identidades descentralizadas
+### Identidade (DID/VC) — experimental
+- [x] Identidades descentralizadas (chave privada cifrada no navegador com senha)
 - [x] Credenciais verificáveis (W3C VC)
-- [x] Provas de conhecimento zero
+- [ ] Provas de conhecimento zero (hoje só uma demonstração de prova de atributo; não é ZK criptográfico)
 - [x] KYC integrado
 
 ## Tech Stack

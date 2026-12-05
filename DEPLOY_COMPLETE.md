@@ -6,7 +6,7 @@ DocWallet é uma carteira digital de documentos que permite:
 - **Compartilhar** via QR Code, link, WhatsApp e e-mail
 - **Autenticar** documentos na blockchain Polygon
 - **Criar** contratos inteligentes
-- **Gerenciar** identidade descentralizada (DID/VC/ZKP)
+- **Gerenciar** identidade descentralizada (DID/VC, experimental)
 
 ---
 
