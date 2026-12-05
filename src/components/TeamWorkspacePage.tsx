@@ -245,6 +245,15 @@ export function TeamWorkspacePage({ user, documents, onLogin }: Props) {
     }
   };
 
+  const openWorkspaceFile = async (workspaceId: string, documentId: string) => {
+    setError('');
+    try {
+      window.location.href = await workspaceDocumentDownloadUrl(workspaceId, documentId);
+    } catch (err: any) {
+      setError(err?.message || 'Erro ao abrir o arquivo.');
+    }
+  };
+
   const openContext = async (doc: WorkspaceDocument) => {
     if (!selected) return;
     setWorking(true);
@@ -528,12 +537,13 @@ export function TeamWorkspacePage({ user, documents, onLogin }: Props) {
                       </div>
 
                       <div className="flex flex-wrap gap-2 shrink-0">
-                        <a
-                          href={workspaceDocumentDownloadUrl(selected.id, expense.documentId)}
+                        <button
+                          type="button"
+                          onClick={() => openWorkspaceFile(selected.id, expense.documentId)}
                           className="px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold text-slate-700"
                         >
                           Ver comprovante
-                        </a>
+                        </button>
                         {canReviewExpenses && expense.status !== 'approved' && (
                           <button
                             onClick={() => reviewExpense(expense.id, 'approved')}
@@ -614,7 +624,7 @@ export function TeamWorkspacePage({ user, documents, onLogin }: Props) {
                       </div>
                     </div>
                     <div className="flex gap-2 shrink-0">
-                      <a href={workspaceDocumentDownloadUrl(selected.id, doc.id)} className="px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold text-slate-700">Baixar</a>
+                      <button type="button" onClick={() => openWorkspaceFile(selected.id, doc.id)} className="px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold text-slate-700">Baixar</button>
                       <button onClick={() => openContext(doc)} className="px-3 py-2 bg-slate-950 text-white rounded-xl text-sm font-bold inline-flex items-center gap-2">
                         <Sparkles size={15} /> {doc.contextStatus === 'confirmed' ? 'Revisar vínculo' : 'Sugerir vínculo'}
                       </button>

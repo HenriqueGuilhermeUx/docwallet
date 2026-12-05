@@ -26,9 +26,12 @@ const readOrThrow = async <T>(response: Response, fallback: string, pick: (data:
   return pick(data);
 };
 
-const downloadUrl = (documentId: string) => {
-  const session = encodeURIComponent(readSession() || '');
-  return `${api()}/api/documents/${documentId}/download?s=${session}`;
+// A API devolve `file_url` com um token que vale só para este arquivo e expira.
+// A sessão nunca vai na URL (ela fica em logs e no histórico do navegador).
+const fileUrl = (item: any): string => {
+  const path = typeof item?.file_url === 'string' ? item.file_url : '';
+  if (!path) return '';
+  return /^https?:\/\//i.test(path) ? path : `${api()}${path}`;
 };
 
 const toDocument = (item: any): Document => ({
@@ -36,7 +39,7 @@ const toDocument = (item: any): Document => ({
   name: item.name,
   type: item.type || 'other',
   category: item.category || 'other',
-  fileData: downloadUrl(item.id),
+  fileData: fileUrl(item),
   fileType: item.file_type || 'application/octet-stream',
   createdAt: item.created_at,
   filePath: item.download_url,
@@ -81,6 +84,3 @@ export const deleteBackendDocument = async (documentId: string): Promise<void> =
   return readOrThrow(response, 'Erro ao excluir documento', () => undefined);
 };
 
-export const backendShareLink = (documentId: string): string => {
-  return downloadUrl(documentId);
-};
