@@ -134,7 +134,7 @@ export const getSubscription = async (): Promise<Subscription> => {
 };
 
 export interface PlanUsage {
-  plan: 'free' | 'pro' | 'team' | 'business' | 'partner';
+  plan: 'free' | 'pro' | 'team' | 'plus' | 'business' | 'partner';
   planName: string;
   source: 'paid' | 'trial' | 'legacy_grace' | 'team_member' | 'manual' | 'nexoffice' | 'free' | string;
   isAccountOwner: boolean;
@@ -152,7 +152,8 @@ export const getPlanUsage = async (): Promise<PlanUsage> => {
   return data.usage;
 };
 
-// product: pro_monthly, pro_annual, team_monthly, team_annual, pack_signatures_20, pack_icp_10, pack_whatsapp_500
+// product: pro_monthly, pro_annual, team_monthly, team_annual, plus_monthly, plus_annual,
+// pack_signatures_20, pack_icp_10, pack_whatsapp_500, pack_documents_1000
 export const createPlanPixPayment = async (product: string, seats?: number): Promise<Payment> => {
   const response = await fetch(`${requireApiUrl()}/api/payments/woovi`, {
     method: 'POST',

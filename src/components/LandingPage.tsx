@@ -46,6 +46,7 @@ type Audience = {
   pain: string;
   docs: string[];
   uses: string[];
+  example: string;
   crossSell?: { text: string; href?: string };
 };
 
@@ -61,6 +62,7 @@ const AUDIENCES: Audience[] = [
       'Contrato de prestação de serviço gerado no modelo e enviado para assinar por link.',
       'Pendências num painel só: despesa esperando aprovação, contrato esperando assinatura.',
     ],
+    example: 'Exemplo: o técnico termina a instalação, fotografa a ordem de serviço assinada e manda no WhatsApp. O escritório vê o documento guardado, sem pedir a foto de novo no grupo.',
     crossSell: { text: 'Atendimento e vendas no WhatsApp com IA: conheça o SmartBots.', href: 'https://smartbots.club' },
   },
   {
@@ -74,6 +76,7 @@ const AUDIENCES: Audience[] = [
       'Termo gerado e enviado para assinatura eletrônica ou ICP-Brasil quando exigido.',
       'Compartilhamento por link com prazo, sem mandar arquivo solto por e-mail.',
     ],
+    example: 'Exemplo: a recepção fotografa o alvará renovado e manda no WhatsApp. Ele fica guardado com a data de vencimento visível nas pendências da clínica.',
     crossSell: { text: 'Prontuário e telemedicina são com o MyDataMed, produto irmão do DocWallet.' },
   },
   {
@@ -84,9 +87,10 @@ const AUDIENCES: Audience[] = [
     docs: ['Atas de assembleia', 'Certidões', 'Contratos de prestadores', 'Documentos de moradores'],
     uses: [
       'Prestador manda o documento no WhatsApp; fica guardado e organizado por condomínio.',
-      'Vencimentos de certidão e contrato aparecem nas pendências antes de virar problema.',
+      'Vencimentos de certidão e contrato ficam visíveis nas pendências, com a data ao lado.',
       'Link ou QR com prazo para compartilhar ata e documento com quem precisa ver.',
     ],
+    example: 'Exemplo: a administradora recebe a ata assinada em PDF, encaminha para o DocWallet e compartilha com os moradores por link com prazo.',
     crossSell: { text: 'Gestão do dia a dia do síndico profissional: conheça o SindCopilot.', href: 'https://sindcopilot.com' },
   },
   {
@@ -100,6 +104,7 @@ const AUDIENCES: Audience[] = [
       'Contrato gerado a partir de modelo e assinado eletronicamente ou com ICP-Brasil sobre o PDF.',
       'Busca pelo nome na conversa: "cadê o contrato do João?" sem abrir pasta nenhuma.',
     ],
+    example: 'Exemplo: o cliente manda os documentos pelo WhatsApp, o escritório gera o contrato de honorários pelo modelo e envia o link para assinar.',
     crossSell: { text: 'Inteligência preditiva para o seu processo: conheça o NexJud.', href: 'https://nexjudsolucoes.com.br' },
   },
   {
@@ -113,6 +118,7 @@ const AUDIENCES: Audience[] = [
       'Contrato simples gerado e assinado por link, sem imprimir nada.',
       'Pendências e vencimentos num lugar só, consultáveis na própria conversa.',
     ],
+    example: 'Exemplo: você fecha um serviço, gera o contrato simples, manda o link de assinatura e guarda a nota e o comprovante no mesmo lugar.',
     crossSell: { text: 'Marketing e conteúdo para divulgar seu trabalho: conheça o Modo.', href: 'https://trymodo.com.br' },
   },
   {
@@ -126,6 +132,7 @@ const AUDIENCES: Audience[] = [
       'Busca por nome, tipo ou texto lido, em vez de rolar conversa antiga.',
       'Compartilhamento com prazo para devolver documento ao cliente com controle.',
     ],
+    example: 'Exemplo: o cliente manda a nota do mês pelo WhatsApp; ela fica guardada e classificada, e no fechamento você busca por nome ou tipo em vez de rolar a conversa.',
   },
   {
     id: 'empresas',
@@ -138,6 +145,7 @@ const AUDIENCES: Audience[] = [
       'Assinatura eletrônica para o dia a dia e ICP-Brasil quando o documento exige certificado.',
       'Usuários por plano, com franquias claras de documentos, assinaturas e mensagens.',
     ],
+    example: 'Exemplo: o financeiro recebe o comprovante da equipe pelo WhatsApp, aprova a despesa no painel e o contrato do fornecedor fica guardado com vencimento à vista.',
     crossSell: { text: 'Marketing operado com IA para a sua empresa: conheça o Modo.', href: 'https://trymodo.com.br' },
   },
 ];
@@ -155,9 +163,39 @@ function Logo() {
   );
 }
 
-function ChatDemo() {
+const FLOW = [
+  {
+    id: 'whatsapp',
+    label: '1 · WhatsApp',
+    title: 'A equipe manda foto ou PDF',
+    text: 'Do WhatsApp que já usa, para o número compartilhado do DocWallet. O vínculo é por código, feito uma vez depois do cadastro.',
+  },
+  {
+    id: 'organizado',
+    label: '2 · Organizado',
+    title: 'Guardado, lido e classificado',
+    text: 'PDF com texto é lido direto; foto passa por OCR. Regras de classificação identificam o tipo e extraem valor e datas quando aparecem — você confere e corrige no painel.',
+  },
+  {
+    id: 'vencimento',
+    label: '3 · Vencimento',
+    title: 'Pendências e vencimentos à vista',
+    text: 'O que vence e o que falta assinar fica num painel só, e dá para consultar na própria conversa. Sem depender da memória de ninguém.',
+  },
+  {
+    id: 'assinatura',
+    label: '4 · Assinatura',
+    title: 'Assina por link, sem imprimir',
+    text: 'Eletrônica com evidências para o dia a dia ou ICP-Brasil com certificado sobre o PDF. Quem assina recebe o link e assina pelo celular, sem conta no DocWallet.',
+  },
+] as const;
+
+function FlowDemo() {
+  const [stage, setStage] = useState<(typeof FLOW)[number]['id']>('whatsapp');
+  const active = FLOW.find((f) => f.id === stage) || FLOW[0];
+
   return (
-    <figure className="dw-chat" aria-label="Exemplo ilustrativo de conversa com o DocWallet no WhatsApp">
+    <figure className="dw-chat" aria-label="Demonstração ilustrativa do fluxo do DocWallet: WhatsApp, documento organizado, vencimento e assinatura">
       <div className="dw-chat-head">
         <span className="w-9 h-9 rounded-full bg-[#3046e0] text-white grid place-items-center font-bold" aria-hidden="true">D</span>
         <div className="leading-tight">
@@ -165,7 +203,22 @@ function ChatDemo() {
           <p className="text-[12px] text-[#4a5263]">número compartilhado, no seu WhatsApp</p>
         </div>
       </div>
-      <div className="dw-seq flex flex-col gap-3">
+
+      <div className="dw-flow-tabs" role="group" aria-label="Etapas do fluxo">
+        {FLOW.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            aria-pressed={f.id === stage}
+            onClick={() => setStage(f.id)}
+            className={f.id === stage ? 'dw-flow-tab dw-flow-tab-on' : 'dw-flow-tab'}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="dw-flow-panel" hidden={stage !== 'whatsapp'}>
         <div className="dw-bubble dw-bubble-me">
           <div className="dw-receipt-photo mb-2" aria-hidden="true">
             <i style={{ width: '60%' }} /><i style={{ width: '85%' }} /><i style={{ width: '40%' }} /><i style={{ width: '75%' }} />
@@ -175,28 +228,65 @@ function ChatDemo() {
           <span className="dw-time">14:01</span>
         </div>
         <div className="dw-bubble dw-bubble-bot">
-          Recebi e guardei. Li o documento, classifiquei como contrato e registrei o vencimento que aparece nele. Está nas suas pendências para conferir.
+          Recebi e guardei. Estou lendo e classificando para você conferir.
           <span className="dw-time">14:01</span>
         </div>
+      </div>
+
+      <div className="dw-flow-panel" hidden={stage !== 'organizado'}>
         <div className="dw-expense">
           <p className="text-[13px] text-[#4a5263]">Documento guardado</p>
           <p className="font-bold mt-0.5">Contrato de prestação de serviço</p>
-          <p className="text-[13px] text-[#4a5263] mt-1">Hash registrado · vencimento nas pendências</p>
-          <span className="dw-stamp" aria-label="Guardado">GUARDADO</span>
+          <dl className="dw-flow-meta">
+            <div><dt>Tipo</dt><dd>Contrato</dd></div>
+            <div><dt>Vencimento lido</dt><dd>daqui a 12 meses</dd></div>
+            <div><dt>Integridade</dt><dd>hash registrado</dd></div>
+          </dl>
+          <span className="dw-stamp" aria-hidden="true">GUARDADO</span>
         </div>
-        <div className="dw-bubble dw-bubble-bot">
-          Quando precisar, é só pedir aqui: “cadê o contrato do cliente novo?”
-          <span className="dw-time">14:02</span>
-        </div>
+        <p className="text-[14px] text-[#4a5263]">Leitura por OCR e regras — foto ruim pode errar, por isso tudo fica visível para conferir.</p>
       </div>
-      <figcaption className="text-[12px] text-[#4a5263] mt-3">Exemplo ilustrativo da conversa.</figcaption>
+
+      <div className="dw-flow-panel" hidden={stage !== 'vencimento'}>
+        <div className="dw-bubble dw-bubble-me">pendências<span className="dw-time">09:12</span></div>
+        <div className="dw-expense">
+          <p className="text-[13px] text-[#4a5263]">Nas suas pendências</p>
+          <ul className="dw-flow-list">
+            <li><Clock size={16} aria-hidden="true" /> Contrato do cliente novo vence em 30 dias</li>
+            <li><PenLine size={16} aria-hidden="true" /> 1 contrato aguardando assinatura</li>
+            <li><Check size={16} aria-hidden="true" /> Nenhuma despesa esperando aprovação</li>
+          </ul>
+        </div>
+        <p className="text-[14px] text-[#4a5263]">O mesmo painel aparece na web, para a equipe inteira ver.</p>
+      </div>
+
+      <div className="dw-flow-panel" hidden={stage !== 'assinatura'}>
+        <div className="dw-expense">
+          <p className="text-[13px] text-[#4a5263]">Link de assinatura enviado</p>
+          <p className="font-bold mt-0.5">Contrato de prestação de serviço</p>
+          <ul className="dw-flow-list">
+            <li><Check size={16} aria-hidden="true" /> Assinatura eletrônica com evidências</li>
+            <li><ShieldCheck size={16} aria-hidden="true" /> Ou ICP-Brasil com certificado, sobre o PDF</li>
+            <li><MessageCircle size={16} aria-hidden="true" /> Quem assina não precisa de conta</li>
+          </ul>
+          <span className="dw-stamp" aria-hidden="true">ASSINADO</span>
+        </div>
+        <p className="text-[14px] text-[#4a5263]">Depois de assinado, o documento volta guardado no mesmo lugar.</p>
+      </div>
+
+      <div className="dw-flow-caption" aria-live="polite">
+        <p className="font-bold">{active.title}</p>
+        <p className="text-[14px] text-[#4a5263] mt-1">{active.text}</p>
+      </div>
+      <figcaption className="text-[12px] text-[#4a5263] mt-3">
+        Exemplo ilustrativo do fluxo, sem dados reais. Toque nas etapas para ver cada parte.
+      </figcaption>
     </figure>
   );
 }
 
 function AudienceSelector({ onStart }: { onStart: () => void }) {
   const [activeId, setActiveId] = useState(AUDIENCES[0].id);
-  const active = AUDIENCES.find((a) => a.id === activeId) || AUDIENCES[0];
 
   return (
     <section id="para-quem" className="max-w-6xl mx-auto px-5 py-20 sm:py-24" aria-labelledby="para-quem-titulo">
@@ -207,14 +297,14 @@ function AudienceSelector({ onStart }: { onStart: () => void }) {
         O DocWallet não é só para um tipo de empresa. Toque no seu perfil e veja como ele entra na sua rotina.
       </p>
 
-      <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Escolha o seu perfil">
+      <div className="dw-chip-row mt-8" role="group" aria-label="Escolha o seu perfil">
         {AUDIENCES.map((a) => (
           <button
             key={a.id}
             type="button"
             aria-pressed={a.id === activeId}
             onClick={() => setActiveId(a.id)}
-            className={`min-h-11 px-4 rounded-full border-2 font-bold text-[15px] transition-colors ${
+            className={`min-h-11 px-4 rounded-full border-2 font-bold text-[15px] whitespace-nowrap shrink-0 transition-colors ${
               a.id === activeId
                 ? 'bg-[#1c2230] text-white border-[#1c2230]'
                 : 'bg-white text-[#1c2230] border-[#d9dcd3] hover:border-[#1c2230]'
@@ -225,45 +315,54 @@ function AudienceSelector({ onStart }: { onStart: () => void }) {
         ))}
       </div>
 
-      <article key={active.id} className="mt-8 bg-white border border-[#d9dcd3] rounded-[24px] p-6 sm:p-10 grid lg:grid-cols-[5fr_7fr] gap-10" aria-live="polite">
-        <div>
-          <h3 className="text-[28px] sm:text-[34px] font-extrabold">{active.headline}</h3>
-          <p className="mt-4 text-[#4a5263]">{active.pain}</p>
-          <p className="mt-6 font-bold text-[14px] uppercase tracking-wide text-[#4a5263]">Documentos típicos</p>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {active.docs.map((doc) => (
-              <li key={doc} className="inline-flex items-center gap-1.5 rounded-full bg-[#f5f6f2] border border-[#d9dcd3] px-3 py-1.5 text-[14px] font-semibold">
-                <FileText size={15} aria-hidden="true" /> {doc}
-              </li>
-            ))}
-          </ul>
-          <button type="button" onClick={onStart} className="dw-btn dw-btn-primary mt-8">
-            Começar como {active.label.toLowerCase()} <ArrowRight size={18} aria-hidden="true" />
-          </button>
-        </div>
-        <div>
-          <p className="font-bold text-[14px] uppercase tracking-wide text-[#4a5263]">Como entra na rotina</p>
-          <ul className="mt-3 space-y-4">
-            {active.uses.map((use) => (
-              <li key={use} className="flex gap-3">
-                <Check size={20} className="text-[#0e7c57] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{use}</span>
-              </li>
-            ))}
-          </ul>
-          {active.crossSell && (
-            <p className="mt-8 border-t border-[#ecede7] pt-4 text-[14px] text-[#4a5263]">
-              {active.crossSell.href ? (
-                <a href={active.crossSell.href} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4 hover:text-[#3046e0]">
-                  {active.crossSell.text}
-                </a>
-              ) : (
-                active.crossSell.text
-              )}
-            </p>
-          )}
-        </div>
-      </article>
+      {AUDIENCES.map((a) => (
+        <article
+          key={a.id}
+          hidden={a.id !== activeId}
+          className="mt-8 bg-white border border-[#d9dcd3] rounded-[24px] p-6 sm:p-10 grid lg:grid-cols-[5fr_7fr] gap-10"
+        >
+          <div>
+            <h3 className="text-[28px] sm:text-[34px] font-extrabold">{a.headline}</h3>
+            <p className="mt-4 text-[#4a5263]">{a.pain}</p>
+            <p className="mt-6 font-bold text-[14px] uppercase tracking-wide text-[#4a5263]">Documentos típicos</p>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {a.docs.map((doc) => (
+                <li key={doc} className="inline-flex items-center gap-1.5 rounded-full bg-[#f5f6f2] border border-[#d9dcd3] px-3 py-1.5 text-[14px] font-semibold">
+                  <FileText size={15} aria-hidden="true" /> {doc}
+                </li>
+              ))}
+            </ul>
+            <button type="button" onClick={onStart} className="dw-btn dw-btn-primary mt-8">
+              Testar grátis por {TRIAL_DAYS} dias <ArrowRight size={18} aria-hidden="true" />
+            </button>
+            <p className="mt-3 text-[13px] text-[#4a5263]">Sem cartão. Você escolhe o plano depois.</p>
+          </div>
+          <div>
+            <p className="font-bold text-[14px] uppercase tracking-wide text-[#4a5263]">Como entra na rotina</p>
+            <ul className="mt-3 space-y-4">
+              {a.uses.map((use) => (
+                <li key={use} className="flex gap-3">
+                  <Check size={20} className="text-[#0e7c57] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{use}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 rounded-[16px] bg-[#f5f6f2] border border-[#d9dcd3] p-4 text-[15px]">{a.example}</p>
+            {a.crossSell && (
+              <p className="mt-6 border-t border-[#ecede7] pt-4 text-[14px] text-[#4a5263]">
+                {a.crossSell.href ? (
+                  <a href={a.crossSell.href} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4 hover:text-[#3046e0]">
+                    {a.crossSell.text}
+                    <span className="sr-only"> (abre em nova aba)</span>
+                  </a>
+                ) : (
+                  a.crossSell.text
+                )}
+              </p>
+            )}
+          </div>
+        </article>
+      ))}
     </section>
   );
 }
@@ -295,7 +394,7 @@ const FEATURES = [
   {
     icon: FileText,
     title: 'Geração de contratos',
-    text: 'Modelos prontos para gerar o contrato, ajustar as cláusulas e já enviar para assinar. Veja os modelos em /modelos — e comece pelo contrato, se for a sua porta de entrada.',
+    text: 'Escolha o modelo, preencha as partes e valores, ajuste as cláusulas e envie para assinar por link. O contrato assinado fica guardado junto dos outros documentos — dá para começar pelo contrato, se for a sua porta de entrada.',
     href: '/modelos',
     hrefLabel: 'Ver modelos de contrato',
   },
@@ -329,7 +428,7 @@ function PriceCell({ plan, cycle, seats }: { plan: PlanInfo; cycle: Cycle; seats
         {brl(perMonth)}
         <span className="text-[14px] font-semibold text-[#4a5263]"> /mês</span>
       </p>
-      {cycle === 'annual' && <p className="text-[13px] text-[#4a5263]">{brl(price)} por ano no Pix (10x o mensal)</p>}
+      {cycle === 'annual' && <p className="text-[13px] text-[#4a5263]">equivale a {brl(perMonth)}/mês · {brl(price)} por ano no Pix (10x o mensal)</p>}
     </div>
   );
 }
@@ -385,7 +484,7 @@ function Pricing({ onStart }: { onStart: () => void }) {
             >
               {p.featured && (
                 <p className="self-start text-[12px] font-extrabold uppercase tracking-wide bg-[#3046e0] text-white rounded-full px-2.5 py-1 mb-3">
-                  Mais escolhido
+                  Para equipes
                 </p>
               )}
               <h3 className="text-[24px] font-extrabold">{p.name}</h3>
@@ -419,6 +518,7 @@ function Pricing({ onStart }: { onStart: () => void }) {
                     type="button"
                     className={`dw-btn dw-btn-sm w-full ${p.featured ? 'dw-btn-primary' : 'border-2 border-[#1c2230]'}`}
                     onClick={onStart}
+                    aria-label={p.id === 'free' ? 'Criar conta grátis' : `Testar o plano ${p.name} grátis por ${TRIAL_DAYS} dias`}
                   >
                     {p.id === 'free' ? 'Criar conta grátis' : `Testar ${TRIAL_DAYS} dias grátis`}
                   </button>
@@ -442,8 +542,20 @@ function Pricing({ onStart }: { onStart: () => void }) {
         </ul>
       </div>
       <p className="mt-4 text-[13px] text-[#4a5263]">
-        Mensagens de WhatsApp contam nos dois sentidos (o que você manda e a resposta). Sem renovação automática: você renova por Pix quando quiser.
+        Mensagens de WhatsApp contam nos dois sentidos (o que você manda e a resposta).
       </p>
+      <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[14px] font-semibold">
+        {[
+          `${TRIAL_DAYS} dias grátis, sem cartão`,
+          'Pagamento por Pix, sem renovação automática',
+          'Depois do teste, plano pago ou Grátis — você decide',
+          'Usuário extra no Empresa: +R$ 14,90/mês',
+        ].map((item) => (
+          <li key={item} className="flex gap-2 items-start bg-white border border-[#d9dcd3] rounded-[14px] px-3.5 py-3">
+            <Check size={17} className="text-[#0e7c57] shrink-0 mt-0.5" aria-hidden="true" /> {item}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -478,6 +590,14 @@ const FAQ = [
     a: `Você escolhe um plano e paga por Pix, ou fica no Grátis com o que já guardou. Sem cartão no cadastro e sem renovação automática.`,
   },
   {
+    q: 'E se a leitura automática errar?',
+    a: 'Pode errar, principalmente em foto torta, escura ou documento fora do padrão. Por isso o documento guardado mostra o que foi lido — tipo, valor e datas — para você conferir e corrigir no painel. O arquivo original fica guardado do mesmo jeito.',
+  },
+  {
+    q: 'Posso começar só pelos contratos?',
+    a: 'Sim. Muita gente entra gerando o contrato pelo modelo e enviando para assinar. Depois, os documentos que chegam pelo WhatsApp vão para o mesmo lugar, com pendências e vencimentos.',
+  },
+  {
     q: 'Meus documentos ficam expostos para outras empresas?',
     a: 'Não. Cada conta enxerga só os próprios documentos e os da sua equipe. Compartilhamento é por link com prazo, que você pode revogar. Você pode excluir conta e dados quando pedir.',
   },
@@ -499,9 +619,22 @@ export function LandingPage({ onStart, onLogin }: Props) {
         </nav>
         <div className="flex items-center gap-2">
           <button type="button" onClick={onLogin} className="dw-btn px-4 font-semibold">Entrar</button>
-          <button type="button" onClick={onStart} className="dw-btn dw-btn-primary hidden sm:inline-flex">Testar grátis</button>
+          <button type="button" onClick={onStart} className="dw-btn dw-btn-primary px-4 sm:px-6">Testar grátis</button>
         </div>
       </header>
+      <nav className="dw-chip-row max-w-6xl mx-auto px-5 md:hidden" aria-label="Seções da página">
+        {[
+          ['#para-quem', 'Para quem é'],
+          ['#como-funciona', 'Como funciona'],
+          ['#recursos', 'Recursos'],
+          ['#precos', 'Planos'],
+          ['#faq', 'Perguntas'],
+        ].map(([href, label]) => (
+          <a key={href} href={href} className="shrink-0 whitespace-nowrap font-semibold text-[15px] py-2 underline-offset-4 hover:underline">
+            {label}
+          </a>
+        ))}
+      </nav>
 
       <main id="conteudo">
         {/* Hero */}
@@ -519,13 +652,22 @@ export function LandingPage({ onStart, onLogin }: Props) {
               <button type="button" onClick={onStart} className="dw-btn dw-btn-primary text-[17px] min-h-[3.4rem] px-7">
                 Testar grátis por {TRIAL_DAYS} dias
               </button>
-              <a href="#para-quem" className="dw-btn-quiet font-bold">Ver o meu perfil</a>
+              <a href="#como-funciona" className="dw-btn-quiet font-bold">Ver como funciona</a>
             </div>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-semibold">
+              {['Sem cartão', 'Sem instalar nada', 'Pix, sem renovação automática', 'Quem assina não precisa de conta'].map((item) => (
+                <li key={item} className="inline-flex items-center gap-1.5">
+                  <Check size={16} className="text-[#0e7c57]" aria-hidden="true" /> {item}
+                </li>
+              ))}
+            </ul>
             <p className="mt-4 text-[14px] text-[#4a5263]">
-              Sem cartão. Depois do cadastro você liga seu WhatsApp com um código e manda o primeiro documento.
+              Depois do cadastro você liga seu WhatsApp com um código e manda o primeiro documento. Ou{' '}
+              <a href="#para-quem" className="font-semibold underline underline-offset-4">veja o seu perfil</a>{' '}
+              — prestadora, clínica, síndico, advogado, autônomo, contábil ou empresa.
             </p>
           </div>
-          <ChatDemo />
+          <FlowDemo />
         </section>
 
         <AudienceSelector onStart={onStart} />
@@ -581,7 +723,7 @@ export function LandingPage({ onStart, onLogin }: Props) {
         <Pricing onStart={onStart} />
 
         {/* FAQ */}
-        <section className="max-w-6xl mx-auto px-5 pb-20" aria-labelledby="faq-titulo">
+        <section id="faq" className="max-w-6xl mx-auto px-5 pb-20" aria-labelledby="faq-titulo">
           <h2 id="faq-titulo" className="text-[36px] sm:text-[48px] font-extrabold">Perguntas diretas, respostas diretas</h2>
           <div className="dw-faq mt-8 max-w-3xl">
             {FAQ.map((item) => (
@@ -624,7 +766,27 @@ export function LandingPage({ onStart, onLogin }: Props) {
           <a href="/terms" className="hover:text-[#1c2230]">Termos</a>
           <a href="/delete-account" className="hover:text-[#1c2230]">Excluir conta</a>
         </div>
+        <div className="max-w-6xl mx-auto px-5 pb-10 text-[13px] text-[#4a5263]">
+          <p>
+            DocWallet faz parte da Alternative Ventures. Produtos irmãos:{' '}
+            <a href="https://nexjudsolucoes.com.br" target="_blank" rel="noreferrer" className="underline underline-offset-4">NexJud</a>{' · '}
+            <a href="https://sindcopilot.com" target="_blank" rel="noreferrer" className="underline underline-offset-4">SindCopilot</a>{' · '}
+            <a href="https://smartbots.club" target="_blank" rel="noreferrer" className="underline underline-offset-4">SmartBots</a>{' · '}
+            <a href="https://trymodo.com.br" target="_blank" rel="noreferrer" className="underline underline-offset-4">Modo</a>
+            {' '}e MyDataMed, para clínicas e profissionais de saúde.
+          </p>
+        </div>
       </footer>
+
+      {/* CTA fixo no mobile: conversão sem caçar botão; some no desktop */}
+      <div className="dw-sticky-cta sm:hidden">
+        <button type="button" onClick={onStart} className="dw-btn dw-btn-primary flex-1">
+          Testar grátis por {TRIAL_DAYS} dias
+        </button>
+        <button type="button" onClick={onLogin} className="dw-btn border-2 border-[#1c2230] bg-white px-4">
+          Entrar
+        </button>
+      </div>
     </div>
   );
 }

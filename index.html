@@ -17,9 +17,27 @@
     <meta property="og:title" content="DocWallet — a documentação da empresa que se organiza sozinha" />
     <meta property="og:description" content="Documento pelo WhatsApp: guarda, lê, classifica, mostra pendências e assina (eletrônica ou ICP-Brasil). Para prestadoras, clínicas, síndicos, advogados, autônomos, contábeis e empresas." />
     <meta property="og:image" content="https://trydocwallet.com/app-icon.png" />
+    <meta property="og:image:alt" content="DocWallet — documentos pelo WhatsApp" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="DocWallet — a documentação da empresa que se organiza sozinha" />
     <meta name="twitter:description" content="Manda foto ou PDF no WhatsApp: o DocWallet organiza, mostra pendências e assina. Teste grátis por 14 dias." />
+    <meta name="twitter:image" content="https://trydocwallet.com/app-icon.png" />
+    <meta name="twitter:image:alt" content="DocWallet — documentos pelo WhatsApp" />
+    <script>
+      // SPA: o mesmo index.html serve as rotas públicas. Sem isto, o
+      // canonical fixo da home canonicalizaria /planos, /modelos etc.
+      // para "/" e tiraria essas páginas do índice.
+      (function () {
+        var path = window.location.pathname;
+        if (path && path !== '/') {
+          var url = 'https://trydocwallet.com' + path;
+          var canonical = document.querySelector('link[rel="canonical"]');
+          if (canonical) canonical.setAttribute('href', url);
+          var ogUrl = document.querySelector('meta[property="og:url"]');
+          if (ogUrl) ogUrl.setAttribute('content', url);
+        }
+      })();
+    </script>
 
     <script type="application/ld+json">
       {
