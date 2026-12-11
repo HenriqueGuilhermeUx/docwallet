@@ -40,7 +40,11 @@ export function PlansPage({ user, onLogin }: Props) {
   const [payment, setPayment] = useState<Payment | null>(null);
   const [working, setWorking] = useState('');
   const [error, setError] = useState('');
-  const focusPlan = params.get('plano');
+  const focusPlanRaw = params.get('plano');
+  const focusPlan =
+    focusPlanRaw === 'team_plus' || focusPlanRaw === 'empresa_plus'
+      ? 'plus'
+      : focusPlanRaw;
   const focusPack = params.get('pacote');
 
   const loadUsage = async () => {
@@ -169,7 +173,7 @@ export function PlansPage({ user, onLogin }: Props) {
               {usage.limits.documents != null && (
                 <li className="flex justify-between gap-3"><span>documentos guardados</span><span className="font-bold tabular-nums">{usage.usage.documents} de {usage.limits.documents}</span></li>
               )}
-              {usage.plan === 'team' && (
+              {(usage.plan === 'team' || usage.plan === 'plus') && (
                 <li className="flex justify-between gap-3"><span>usuários</span><span className="font-bold tabular-nums">{usage.usage.seats} de {usage.limits.seats}</span></li>
               )}
             </ul>
@@ -189,7 +193,7 @@ export function PlansPage({ user, onLogin }: Props) {
           ))}
         </div>
 
-        <section className="mt-6 grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <section className="mt-6 grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           {PLANS.map((p) => {
             const price = priceFor(p, cycle, seats);
             const limits = limitsFor(p, seats);
@@ -234,7 +238,8 @@ export function PlansPage({ user, onLogin }: Props) {
                     limitText(limits.icp, 'assinaturas ICP-Brasil por mês'),
                     limits.whatsapp === 0 ? null : limits.whatsapp == null ? 'WhatsApp com número próprio' : `WhatsApp: ${limits.whatsapp.toLocaleString('pt-BR')} mensagens por mês`,
                     p.workspace ? 'Equipe, despesas e aprovação' : null,
-                    'IA que lê e avisa vencimentos',
+                    'Leitura e organização de PDF e foto',
+                    'Pendências e vencimentos no painel',
                   ].filter(Boolean).map((f) => (
                     <li key={f as string} className="flex gap-2"><Check size={17} className="text-emerald-600 shrink-0 mt-0.5" />{f}</li>
                   ))}
@@ -247,8 +252,8 @@ export function PlansPage({ user, onLogin }: Props) {
 
         <section id="pacotes" className="mt-10">
           <h2 className="text-2xl font-black text-slate-950">Pacotes extras</h2>
-          <p className="text-sm text-slate-600 mt-1">Para quando a franquia do mês acabar. Não vencem: ficam na conta até serem usados.</p>
-          <div className="mt-4 grid sm:grid-cols-3 gap-3">
+          <p className="text-sm text-slate-600 mt-1">Para quando a franquia do mês acabar. Assinaturas e WhatsApp ficam na conta até serem usados; o pacote de documentos é mensal.</p>
+          <div className="mt-4 grid sm:grid-cols-2 xl:grid-cols-4 gap-3">
             {PACKS.map((pack) => (
               <div key={pack.id} className={`rounded-2xl bg-white p-5 flex flex-col gap-3 ${focusPack === pack.id ? 'border-2 border-indigo-600' : 'border border-slate-200'}`}>
                 <p className="font-bold text-slate-950">{pack.label}</p>
@@ -260,7 +265,7 @@ export function PlansPage({ user, onLogin }: Props) {
               </div>
             ))}
           </div>
-          {current === 'free' && <p className="text-xs text-slate-500 mt-2">Pacotes são para os planos Pro e Equipe.</p>}
+          {current === 'free' && <p className="text-xs text-slate-500 mt-2">Pacotes são para os planos Autônomo, Empresa e Empresa Plus.</p>}
         </section>
 
         {payment && (

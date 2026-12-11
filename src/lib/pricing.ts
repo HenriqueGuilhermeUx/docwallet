@@ -3,13 +3,15 @@
 //
 // Compatibilidade: os códigos legados `pro` (hoje "Autônomo") e `team`
 // (hoje "Empresa") foram mantidos para não quebrar checkout, assinaturas
-// existentes nem o backend. `team_plus` ("Empresa Plus") e o pacote
-// `pack_documents_1000` são novos no front e PRECISAM ser registrados no
-// catálogo do backend (docwallet-backend) antes de o checkout deles valer;
-// até lá, a tentativa de Pix retorna erro tratado na tela de planos.
+// existentes nem o backend. Rodada 2 (conferido com a PR #41 do backend):
+// o id do Empresa Plus no backend é `plus` (produto `plus_monthly`/
+// `plus_annual`), NÃO `team_plus` — usar `team_plus` geraria produto
+// inválido no checkout. O pacote `pack_documents_1000` existe no backend
+// (#41) com o mesmo id/preço daqui. Checkout do Plus só vale depois de a
+// #41 mergear/deployar; antes disso o Pix retorna erro tratado.
 // O checkout sempre recalcula o preço no servidor.
 
-export type PlanId = 'free' | 'pro' | 'team' | 'team_plus' | 'business';
+export type PlanId = 'free' | 'pro' | 'team' | 'plus' | 'business';
 export type Cycle = 'monthly' | 'annual';
 
 export interface PlanLimits {
@@ -74,13 +76,15 @@ export const PLANS: PlanInfo[] = [
     featured: true,
   },
   {
-    id: 'team_plus',
+    id: 'plus',
     name: 'Empresa Plus',
     tagline: 'Para operação maior, com mais gente mandando documento todo dia.',
     monthly: 19990,
     annual: 199900,
     seats: 15,
-    // Franquia de assinaturas eletrônicas a confirmar com o backend.
+    // Franquias conferidas com o backend #41: 300 eletrônicas/mês.
+    // Backend aceita usuário extra no Plus (+R$ 14,90); o front vende
+    // os 15 incluídos por ora (seletor de assentos só no Empresa).
     limits: { documents: 10000, signatures: 300, icp: 60, whatsapp: 4000 },
     workspace: true,
   },
@@ -108,8 +112,8 @@ const PLAN_ALIASES: Record<string, PlanId> = {
   autonomo: 'pro',
   empresa: 'team',
   equipe: 'team',
-  empresa_plus: 'team_plus',
-  plus: 'team_plus',
+  empresa_plus: 'plus',
+  team_plus: 'plus',
 };
 
 export const planById = (id: string) =>

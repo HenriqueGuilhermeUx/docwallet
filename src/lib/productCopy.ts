@@ -10,7 +10,7 @@ export const PRODUCT_COPY = {
     free: { name: 'Grátis', price: 'R$ 0' },
     pro: { name: 'Autônomo', price: 'R$ 49,90/mês' },
     team: { name: 'Empresa', price: 'R$ 99,90/mês com 5 usuários' },
-    team_plus: { name: 'Empresa Plus', price: 'R$ 199,90/mês com 15 usuários' },
+    plus: { name: 'Empresa Plus', price: 'R$ 199,90/mês com 15 usuários' },
     business: { name: 'Business', price: 'Sob consulta' },
   },
 };
