@@ -3,12 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/app-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <meta name="description" content="Mande comprovantes, contratos e documentos pelo WhatsApp. O DocWallet organiza, coleta assinaturas e fecha o reembolso da equipe. Teste grátis por 14 dias." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>DocWallet — a documentação da empresa que se organiza sozinha</title>
+    <meta name="description" content="Sua equipe manda foto ou PDF no WhatsApp. O DocWallet guarda, lê, classifica, mostra pendências e vencimentos e assina — eletrônica ou ICP-Brasil. Teste grátis por 14 dias, sem cartão." />
+    <link rel="canonical" href="https://trydocwallet.com/" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / compartilhamento -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DocWallet" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://trydocwallet.com/" />
+    <meta property="og:title" content="DocWallet — a documentação da empresa que se organiza sozinha" />
+    <meta property="og:description" content="Documento pelo WhatsApp: guarda, lê, classifica, mostra pendências e assina (eletrônica ou ICP-Brasil). Para prestadoras, clínicas, síndicos, advogados, autônomos, contábeis e empresas." />
+    <meta property="og:image" content="https://trydocwallet.com/app-icon.png" />
+    <meta property="og:image:alt" content="DocWallet — documentos pelo WhatsApp" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="DocWallet — a documentação da empresa que se organiza sozinha" />
+    <meta name="twitter:description" content="Manda foto ou PDF no WhatsApp: o DocWallet organiza, mostra pendências e assina. Teste grátis por 14 dias." />
+    <meta name="twitter:image" content="https://trydocwallet.com/app-icon.png" />
+    <meta name="twitter:image:alt" content="DocWallet — documentos pelo WhatsApp" />
+    <script>
+      // SPA: o mesmo index.html serve as rotas públicas. Sem isto, o
+      // canonical fixo da home canonicalizaria /planos, /modelos etc.
+      // para "/" e tiraria essas páginas do índice.
+      (function () {
+        var path = window.location.pathname;
+        if (path && path !== '/') {
+          var url = 'https://trydocwallet.com' + path;
+          var canonical = document.querySelector('link[rel="canonical"]');
+          if (canonical) canonical.setAttribute('href', url);
+          var ogUrl = document.querySelector('meta[property="og:url"]');
+          if (ogUrl) ogUrl.setAttribute('content', url);
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DocWallet",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Android",
+        "url": "https://trydocwallet.com/",
+        "description": "Caixa de entrada documental da empresa pelo WhatsApp: guarda, lê e classifica documentos, mostra pendências e vencimentos e coleta assinaturas eletrônicas e ICP-Brasil.",
+        "offers": [
+          { "@type": "Offer", "name": "Autônomo", "price": "49.90", "priceCurrency": "BRL" },
+          { "@type": "Offer", "name": "Empresa", "price": "99.90", "priceCurrency": "BRL" },
+          { "@type": "Offer", "name": "Empresa Plus", "price": "199.90", "priceCurrency": "BRL" }
+        ]
+      }
+    </script>
+
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="theme-color" content="#6366F1" />
+    <meta name="theme-color" content="#3046E0" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -21,11 +72,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <title>DocWallet: manda no WhatsApp, o DocWallet resolve</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>O DocWallet precisa de JavaScript para funcionar. Ative o JavaScript do navegador para criar sua conta.</noscript>
     <script type="module" src="/src/main.tsx"></script>
     <script src="/install-pwa.js?v=pwa-20261011"></script>
   </body>

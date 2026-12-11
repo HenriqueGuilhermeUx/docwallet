@@ -186,3 +186,100 @@
 .dw-faq summary::after { content: '+'; font-weight: 400; font-size: 1.5rem; line-height: 1; color: var(--stamp); }
 .dw-faq details[open] summary::after { content: '–'; }
 .dw-faq p { color: var(--ink-soft); margin-top: 0.6rem; max-width: 68ch; }
+
+/* --- rodada 3: fluxo interativo, chips, CTA mobile, âncoras ---------- */
+
+.dw-landing section[id] { scroll-margin-top: 1.5rem; }
+.dw-landing [hidden] { display: none !important; }
+
+.dw-chip-row {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.dw-chip-row::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) {
+  .dw-chip-row { flex-wrap: wrap; overflow-x: visible; }
+}
+
+.dw-flow-tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.9rem;
+  scrollbar-width: none;
+}
+.dw-flow-tabs::-webkit-scrollbar { display: none; }
+.dw-flow-tab {
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 2.75rem;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  border: 2px solid var(--rule);
+  background: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.dw-flow-tab-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.dw-flow-panel { display: flex; flex-direction: column; gap: 0.75rem; min-height: 15.5rem; }
+.dw-flow-caption { border-top: 1px solid var(--rule); margin-top: 1rem; padding-top: 0.85rem; }
+.dw-flow-meta { margin-top: 0.6rem; font-size: 14px; max-width: 70%; }
+.dw-flow-meta > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; border-bottom: 1px solid #ecede7; }
+.dw-flow-meta dt { color: var(--ink-soft); }
+.dw-flow-meta dd { font-weight: 600; text-align: right; }
+.dw-flow-list { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 14.5px; max-width: 78%; }
+.dw-flow-list li { display: flex; gap: 0.5rem; align-items: flex-start; }
+.dw-flow-list svg { flex-shrink: 0; margin-top: 2px; color: var(--ok); }
+@media (max-width: 520px) {
+  .dw-flow-meta, .dw-flow-list { max-width: 100%; }
+  .dw-flow-panel { min-height: 0; }
+}
+
+/* CTA fixo mobile com safe-area; respiro no fim da página p/ não cobrir o rodapé */
+.dw-sticky-cta {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 40;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+  background: rgba(245, 246, 242, 0.94);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 639px) {
+  .dw-landing { padding-bottom: 5.5rem; }
+}
+
+/* Horário da bolha legível também sobre o grafite */
+.dw-time { opacity: 0.78; }
+
+/* Animação antiga da conversa (opacity 0 + delays longos) não se aplica
+   ao fluxo interativo: conteúdo visível de imediato, só o carimbo cai. */
+@media (prefers-reduced-motion: no-preference) {
+  .dw-flow-panel:not([hidden]) { animation: dw-in 0.25s ease-out; }
+  .dw-flow-panel .dw-stamp { animation: dw-stamp 0.42s cubic-bezier(.2,.9,.3,1.3) 0.25s backwards; }
+}
+
+/* --- revisão visual 11/12: overflow mobile do hero --------------------
+   As abas da demo (nowrap, soma > 390px) forçavam a coluna do grid do
+   hero a 579px: a página inteira rolava na horizontal no celular.
+   Filho de grid pode encolher; a fileira de abas rola dentro do card. */
+.dw-landing .grid > * { min-width: 0; }
+.dw-chat { min-width: 0; max-width: 100%; }
+/* CTA do header não quebra em duas linhas no mobile (menor p/ caber) */
+@media (max-width: 639px) {
+  .dw-landing header .dw-btn {
+    white-space: nowrap;
+    padding: 0 0.75rem;
+    font-size: 14px;
+    min-height: 2.6rem;
+  }
+}
