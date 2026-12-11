@@ -7,11 +7,13 @@ import { readSession, handleAuthFailure, authExpiredMessage } from './backendSes
 export interface ContractField {
   key: string;
   label: string;
-  type: 'text' | 'textarea' | 'money' | 'date' | 'integer' | 'select';
+  type: 'text' | 'textarea' | 'money' | 'date' | 'integer' | 'select' | 'percent';
   required: boolean;
   max_length: number;
   placeholder?: string;
   help?: string;
+  // Padrão editável da minuta (ex.: multa 2%, juros 1% a.m.): vazio usa o padrão.
+  default?: string;
   options?: string[];
 }
 

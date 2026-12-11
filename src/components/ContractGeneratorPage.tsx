@@ -231,9 +231,9 @@ export function ContractGeneratorPage() {
                       <input
                         className={inputClass}
                         type={field.type === 'date' ? 'date' : field.type === 'integer' || field.type === 'money' ? 'text' : 'text'}
-                        inputMode={field.type === 'integer' || field.type === 'money' ? 'decimal' : undefined}
+                        inputMode={field.type === 'integer' || field.type === 'money' || field.type === 'percent' ? 'decimal' : undefined}
                         maxLength={field.max_length}
-                        placeholder={field.placeholder}
+                        placeholder={field.placeholder || (field.default && field.default.length <= 4 ? `Padrão: ${field.default}` : undefined)}
                         value={values[field.key] || ''}
                         onChange={(e) => setValues({ ...values, [field.key]: e.target.value })}
                       />

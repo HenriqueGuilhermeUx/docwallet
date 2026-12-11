@@ -37,9 +37,10 @@ if (window.location.pathname === '/contratos/criar') {
 ```
 
 Flag OFF por padrão: sem `VITE_DOCWALLET_CONTRACT_TEMPLATES_ENABLED=true`
-no build (e a flag irmã no backend), nenhum modelo é exibido. As
-cláusulas são **minutas ainda NÃO aprovadas** pelo Henrique — só ligar
-depois dessa revisão.
+no build (e a flag irmã no backend), nenhum modelo é exibido. As cláusulas
+foram completadas e aprovadas por Henrique em 11/12/2026 (minutas padrão
+sem revisão jurídica externa), mas a flag **segue OFF**: ligar é operação
+separada, depois de merge/rebase, deploy e teste ponta a ponta.
 
 E, opcionalmente, apontar o botão "Usar no DocWallet" de
 `ContractTemplatesPage` para `/contratos/criar`.
@@ -62,3 +63,14 @@ Rodada 2: build local completo não rodado (sem `npm install` no clone);
 validação pelo CI/deploy preview desta PR (o `npm run build` do repo é
 só `vite build`, sem `tsc`). Conferir a página logado, com as flags
 ligadas em ambiente de teste, antes de qualquer merge/deploy.
+
+## Rodada de cláusulas (11/12/2026) — ajuste mínimo no front
+
+Os campos novos nascem no backend e o formulário dinâmico já os renderiza:
+multa/juros de atraso (`percent`, padrão editável 2% / 1% ao mês), CPF/CNPJ
+obrigatório ou `(recomendado)` conforme o modelo, encargos/vistoria/
+garantia da locação e responsável legal da clínica. Único ajuste de código:
+`ContractField` ganhou o tipo `percent` e `default?: string`, e o input
+mostra teclado decimal + dica `Padrão: …` para padrões curtos. Sem campo
+novo de testemunha (são linhas opcionais no fecho do documento). Catálogo
+`2026-12-11.2`, modelos v2; flag OFF dos dois lados.
