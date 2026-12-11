@@ -19,6 +19,7 @@ import { CertificatePage } from './components/CertificatePage';
 import { SignPage } from './components/SignPage';
 import { DeleteAccountPage, PrivacyPage, TermsPage } from './components/LegalPage';
 import { ContractTemplatesPage } from './components/ContractTemplatesPage';
+import { ContractGeneratorPage } from './components/ContractGeneratorPage';
 import { FreeHashValidatorPage } from './components/FreeHashValidatorPage';
 import { CertificateLookupPage } from './components/CertificateLookupPage';
 import { BusinessPage } from './components/BusinessPage';
@@ -237,6 +238,33 @@ function App() {
 
   if (window.location.pathname === '/modelos') {
     return <ContractTemplatesPage />;
+  }
+
+  if (window.location.pathname === '/contratos/criar') {
+    // Rodada 2: rota fiada, mas atrás de flag OFF por padrão. As cláusulas
+    // dos modelos são minutas ainda NÃO aprovadas pelo Henrique; só ligar
+    // (VITE_DOCWALLET_CONTRACT_TEMPLATES_ENABLED=true no build + flag do
+    // backend) depois dessa revisão. Sem a flag, página honesta de
+    // indisponível — nenhum modelo é exibido.
+    const contractsEnabled =
+      import.meta.env.VITE_DOCWALLET_CONTRACT_TEMPLATES_ENABLED === 'true';
+    if (!contractsEnabled) {
+      return (
+        <main className="min-h-screen bg-background grid place-items-center px-4">
+          <div className="max-w-md text-center">
+            <h1 className="text-2xl font-black text-slate-950">
+              Contratos por modelo em breve
+            </h1>
+            <p className="text-sm text-slate-600 mt-2">
+              Estamos revisando os modelos antes de liberar. Enquanto isso,
+              você pode ver a biblioteca em{' '}
+              <a href="/modelos" className="font-bold underline">/modelos</a>.
+            </p>
+          </div>
+        </main>
+      );
+    }
+    return <ContractGeneratorPage />;
   }
 
   if (window.location.pathname === '/validar-documento') {
