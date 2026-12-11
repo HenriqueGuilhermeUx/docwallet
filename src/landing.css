@@ -267,3 +267,19 @@
   .dw-flow-panel:not([hidden]) { animation: dw-in 0.25s ease-out; }
   .dw-flow-panel .dw-stamp { animation: dw-stamp 0.42s cubic-bezier(.2,.9,.3,1.3) 0.25s backwards; }
 }
+
+/* --- revisão visual 11/12: overflow mobile do hero --------------------
+   As abas da demo (nowrap, soma > 390px) forçavam a coluna do grid do
+   hero a 579px: a página inteira rolava na horizontal no celular.
+   Filho de grid pode encolher; a fileira de abas rola dentro do card. */
+.dw-landing .grid > * { min-width: 0; }
+.dw-chat { min-width: 0; max-width: 100%; }
+/* CTA do header não quebra em duas linhas no mobile (menor p/ caber) */
+@media (max-width: 639px) {
+  .dw-landing header .dw-btn {
+    white-space: nowrap;
+    padding: 0 0.75rem;
+    font-size: 14px;
+    min-height: 2.6rem;
+  }
+}
